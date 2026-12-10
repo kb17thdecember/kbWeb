@@ -74,6 +74,25 @@ test('admin can view and update site settings and changes are shared with user p
         'hotline' => '0988.999.888',
         'contact_email' => 'contact@hvacmart.vn',
         'address' => 'Quận Cầu Giấy, Hà Nội',
+        'home_hero_kicker' => 'TIÊU CHUẨN MỚI 2026',
+        'home_hero_title_line1' => 'GIẢI PHÁP',
+        'home_hero_title_line2' => 'VẬT TƯ MEP',
+        'about_intro_title' => 'Về HVAC Mart Việt Nam',
+        'about_story_title' => 'Đối tác kỹ thuật toàn diện cho công trình.',
+        'about_vision_title' => 'Dẫn đầu cung ứng vật tư HVAC minh bạch',
+        'about_milestones_list' => [
+            [
+                'step' => 'GIAI ĐOẠN 01',
+                'title' => 'Khởi đầu chuyên sâu',
+                'desc' => 'Tập trung giải pháp K-FLEX và Ariston.',
+            ],
+        ],
+        'about_faqs_list' => [
+            [
+                'question' => 'Có cấp CO/CQ đầy đủ không?',
+                'answer' => 'Cấp đủ CO/CQ theo từng lô hàng.',
+            ],
+        ],
     ];
 
     $this->put(route('admin.settings.update'), $payload)
@@ -87,7 +106,16 @@ test('admin can view and update site settings and changes are shared with user p
             'hotline' => '0988.999.888',
             'contact_email' => 'contact@hvacmart.vn',
             'address' => 'Quận Cầu Giấy, Hà Nội',
+            'home_hero_kicker' => 'TIÊU CHUẨN MỚI 2026',
+            'about_intro_title' => 'Về HVAC Mart Việt Nam',
+            'about_story_title' => 'Đối tác kỹ thuật toàn diện cho công trình.',
+            'about_vision_title' => 'Dẫn đầu cung ứng vật tư HVAC minh bạch',
         ]);
+
+    expect(json_decode(SiteSetting::allSettings()['about_milestones'], true))
+        ->toHaveCount(1)
+        ->and(json_decode(SiteSetting::allSettings()['about_faqs'], true))
+        ->toHaveCount(1);
 
     $this->get(route('kbuser.home'))
         ->assertOk()
@@ -95,7 +123,16 @@ test('admin can view and update site settings and changes are shared with user p
             ->where('siteSettings.site_logo', '/storage/settings/custom-logo.png')
             ->where('siteSettings.company_name', 'HVAC Mart Việt Nam')
             ->where('siteSettings.hotline', '0988.999.888')
-            ->where('siteSettings.contact_email', 'contact@hvacmart.vn'),
+            ->where('siteSettings.contact_email', 'contact@hvacmart.vn')
+            ->where('siteSettings.home_hero_kicker', 'TIÊU CHUẨN MỚI 2026'),
+        );
+
+    $this->get(route('kbuser.about-us'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('siteSettings.about_intro_title', 'Về HVAC Mart Việt Nam')
+            ->where('siteSettings.about_story_title', 'Đối tác kỹ thuật toàn diện cho công trình.')
+            ->where('siteSettings.about_vision_title', 'Dẫn đầu cung ứng vật tư HVAC minh bạch'),
         );
 });
 

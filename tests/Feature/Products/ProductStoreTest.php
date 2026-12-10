@@ -311,3 +311,31 @@ test('deleting a product removes its image rows and stored files', function () {
     $this->assertDatabaseCount('images', 0);
     Storage::disk('public')->assertMissing('products/a.png');
 });
+
+test('admins can quickly toggle whether a product is featured', function () {
+    $parent = Category::factory()->create(['name' => 'Ariston']);
+    $child = Category::factory()->create([
+        'name' => 'Bình nước nóng gián tiếp',
+        'parent_id' => $parent->id,
+    ]);
+    $product = Product::query()->create([
+        'name' => 'Ariston Quick Toggle Test',
+        'product_title' => 'Sản phẩm kiểm thử nổi bật',
+        'category_id' => $parent->id,
+        'subcategory_id' => $child->id,
+        'tag' => Product::TAG_REGULAR,
+        'price' => 3500000,
+        'quantity' => 0,
+        'description' => 'Mô tả kiểm thử.',
+    ]);
+
+    $this->patch(route('admin.products.toggle-featured', $product))
+        ->assertRedirect(route('admin.products.index'));
+
+    expect((int) $product->fresh()->tag)->toBe(Product::TAG_FEATURED);
+
+    $this->patch(route('admin.products.toggle-featured', $product))
+        ->assertRedirect(route('admin.products.index'));
+
+    expect((int) $product->fresh()->tag)->toBe(Product::TAG_REGULAR);
+});

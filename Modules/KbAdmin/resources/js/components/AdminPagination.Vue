@@ -2,27 +2,34 @@
     import { computed } from 'vue';
     import { ADMIN_PAGE_SIZE } from '../composables/useClientPagination';
 
-    const props = defineProps<{
-        currentPage: number;
-        totalItems: number;
-    }>();
+    const props = withDefaults(
+        defineProps<{
+            currentPage: number;
+            totalItems: number;
+            pageSize?: number;
+        }>(),
+        {
+            pageSize: ADMIN_PAGE_SIZE,
+        },
+    );
 
     const emit = defineEmits<{
         pageChange: [page: number];
     }>();
 
-    const pageCount = computed(() => Math.ceil(props.totalItems / ADMIN_PAGE_SIZE));
+    const resolvedPageSize = computed(() => Math.max(1, props.pageSize));
+    const pageCount = computed(() => Math.ceil(props.totalItems / resolvedPageSize.value));
     const firstPage = computed(() => Math.max(1, Math.min(props.currentPage - 2, pageCount.value - 4)));
     const visiblePages = computed(() => Array.from(
         { length: Math.min(5, pageCount.value) },
         (_, index) => firstPage.value + index,
     ));
-    const firstItem = computed(() => (props.currentPage - 1) * ADMIN_PAGE_SIZE + 1);
-    const lastItem = computed(() => Math.min(props.currentPage * ADMIN_PAGE_SIZE, props.totalItems));
+    const firstItem = computed(() => (props.currentPage - 1) * resolvedPageSize.value + 1);
+    const lastItem = computed(() => Math.min(props.currentPage * resolvedPageSize.value, props.totalItems));
 </script>
 
 <template>
-    <nav v-if="totalItems > ADMIN_PAGE_SIZE" class="admin-pagination" aria-label="Phân trang">
+    <nav v-if="totalItems > resolvedPageSize" class="admin-pagination" aria-label="Phân trang">
         <span class="pagination-summary">Hiển thị {{ firstItem }}–{{ lastItem }} / {{ totalItems }} bản ghi</span>
         <div class="pagination-controls">
             <button
@@ -79,17 +86,35 @@
         min-width: 32px;
         height: 32px;
         padding: 0 8px;
-        border: 1px solid var(--line);
-        border-radius: 3px;
-        background: var(--surface);
-        color: var(--ink);
+        border: 1px solid #e4e4e7;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #27272a;
+        font-weight: 700;
         cursor: pointer;
+        transition: background 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease, border-color 0.22s ease, transform 0.15s ease;
+    }
+
+    .pagination-button:hover:not(:disabled) {
+        background: #18181b;
+        color: #ffffff;
+        border-color: #18181b;
+    }
+
+    .pagination-button:active:not(:disabled) {
+        transform: scale(0.97);
     }
 
     .pagination-button.active {
-        border-color: var(--blue);
-        background: var(--blue);
-        color: #fff;
+        border-color: #18181b;
+        background: #18181b;
+        color: #ffffff;
+    }
+
+    .pagination-button.active:hover:not(:disabled) {
+        background: #f4f4f5;
+        color: #18181b;
+        border-color: #18181b;
     }
 
     .pagination-button:disabled {

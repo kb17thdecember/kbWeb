@@ -1239,7 +1239,7 @@ const kflexRenderRows = computed<KflexRenderRow[]>(() => {
 });
 
 const printKflexQuotationPdf = (): void => {
-    const printWindow = window.open('', '_blank', 'width=980,height=1180');
+    const printWindow = window.open('', '_blank', 'width=840,height=1180');
     if (!printWindow) {
         notifyToast('Vui lòng cho phép mở cửa sổ bật lên (Pop-up) để xuất báo giá PDF.');
         return;
@@ -1291,14 +1291,36 @@ const printKflexQuotationPdf = (): void => {
     <title>${escapeHtml(kflexQuoteForm.value.documentTitle)} - ${escapeHtml(kflexQuoteForm.value.projectName)}</title>
     <style>
         @page {
-            size: A4 portrait;
+            size: 210mm 297mm;
             margin: 0;
+        }
+        @media print {
+            @page {
+                size: 210mm 297mm;
+                margin: 0;
+            }
+            html, body {
+                width: 210mm !important;
+                max-width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+            }
+            .q-page-frame {
+                width: 210mm !important;
+                max-width: 210mm !important;
+                height: 297mm !important;
+                min-height: 297mm !important;
+                overflow: hidden !important;
+            }
         }
         * {
             box-sizing: border-box;
         }
         html, body {
             width: 210mm;
+            max-width: 210mm;
             margin: 0 auto;
             padding: 0;
             font-family: "Times New Roman", Times, serif;
@@ -1309,9 +1331,10 @@ const printKflexQuotationPdf = (): void => {
         }
         .q-page-frame {
             width: 210mm;
+            max-width: 210mm;
             min-height: 297mm;
             margin: 0 auto;
-            padding: 16mm 18mm;
+            padding: 14mm 14mm;
             page-break-after: avoid;
             break-after: avoid;
             page-break-inside: avoid;
@@ -1692,18 +1715,22 @@ const printKflexQuotationPdf = (): void => {
                 if (frame && sheet) {
                     var cs = window.getComputedStyle(frame);
                     var padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-                    var targetPagePx = (297 / 25.4) * 96;
-                    var availH = targetPagePx - padY - 4;
+                    var padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+                    var targetPageH = (297 / 25.4) * 96;
+                    var targetPageW = (210 / 25.4) * 96;
+                    var availH = targetPageH - padY - 4;
+                    var availW = targetPageW - padX + 1;
                     var rawH = sheet.scrollHeight;
+                    var rawW = sheet.scrollWidth;
 
-                    if (rawH > availH && availH > 0) {
-                        var low = 0.48;
+                    if ((rawH > availH || rawW > availW) && availH > 0) {
+                        var low = 0.45;
                         var high = 1.0;
-                        var best = 0.48;
+                        var best = 0.45;
                         for (var step = 0; step < 12; step++) {
                             var mid = (low + high) / 2;
                             sheet.style.setProperty('--s', String(mid));
-                            if (sheet.scrollHeight <= availH) {
+                            if (sheet.scrollHeight <= availH && sheet.scrollWidth <= availW) {
                                 best = mid;
                                 low = mid;
                             } else {
@@ -1742,10 +1769,14 @@ const printKflexQuotationPdf = (): void => {
                     }
                 }
 
-                setTimeout(function () {
-                    window.focus();
-                    window.print();
-                }, 150);
+                window.requestAnimationFrame(function () {
+                    window.requestAnimationFrame(function () {
+                        setTimeout(function () {
+                            window.focus();
+                            window.print();
+                        }, 120);
+                    });
+                });
             }
 
             if (pending.length === 0) {
@@ -2242,10 +2273,14 @@ const printQuotationPdf = (): void => {
                     }
                 }
 
-                setTimeout(function () {
-                    window.focus();
-                    window.print();
-                }, 150);
+                window.requestAnimationFrame(function () {
+                    window.requestAnimationFrame(function () {
+                        setTimeout(function () {
+                            window.focus();
+                            window.print();
+                        }, 120);
+                    });
+                });
             }
 
             if (pending.length === 0) {
@@ -5567,10 +5602,10 @@ const formatDraftTime = (iso?: string | null): string => {
     gap: 5px;
     padding: 4px 10px;
     border-radius: 999px;
-    background: #f5f1e7;
-    border: 1px solid #e2d8c3;
+    background: #fafafa;
+    border: 1px solid #e4e4e7;
     font-size: 12px;
-    color: #4a4333;
+    color: #27272a;
     max-width: 280px;
     white-space: nowrap;
     overflow: hidden;
@@ -5578,9 +5613,9 @@ const formatDraftTime = (iso?: string | null): string => {
 }
 
 .kb-quote-summary-chip.highlight {
-    background: #eef4f1;
-    border-color: #bfd3ca;
-    color: #18352e;
+    background: #f4f4f5;
+    border-color: #52525b;
+    color: #09090b;
 }
 
 .kb-quote-collapsible-body {
@@ -5607,7 +5642,7 @@ const formatDraftTime = (iso?: string | null): string => {
     justify-content: center;
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px dashed #dfd6c3;
+    border-top: 1px dashed #e4e4e7;
 }
 
 .kb-quote-collapse-toggle-btn {
@@ -5617,14 +5652,14 @@ const formatDraftTime = (iso?: string | null): string => {
     gap: 8px;
     padding: 7px 18px;
     border-radius: 999px;
-    border: 1px solid #d5c7ad;
-    background: linear-gradient(180deg, #ffffff 0%, #f8f3e8 100%);
-    color: #463d2b;
+    border: 1px solid #e4e4e7;
+    background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+    color: #27272a;
     font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.01em;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(41, 39, 31, 0.06);
+    box-shadow: 0 2px 8px rgba(9, 9, 11, 0.06);
     transition:
         background 0.2s ease,
         border-color 0.2s ease,
@@ -5634,11 +5669,11 @@ const formatDraftTime = (iso?: string | null): string => {
 }
 
 .kb-quote-collapse-toggle-btn:hover {
-    border-color: #18352e;
-    background: #18352e;
-    color: #f5f1e8;
+    border-color: #09090b;
+    background: #09090b;
+    color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(24, 53, 46, 0.16);
+    box-shadow: 0 6px 14px rgba(9, 9, 11, 0.16);
 }
 
 .kb-quote-collapse-chevron {
@@ -5648,7 +5683,7 @@ const formatDraftTime = (iso?: string | null): string => {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: rgba(181, 154, 101, 0.18);
+    background: rgba(24, 24, 27, 0.18);
     color: currentColor;
     font-size: 10px;
     transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
@@ -5671,8 +5706,8 @@ const formatDraftTime = (iso?: string | null): string => {
     margin-top: 6px;
     padding: 16px 18px;
     border-radius: 12px;
-    border: 1px solid #d5c7ad;
-    background: linear-gradient(180deg, #fcfaf5 0%, #f7f2e7 100%);
+    border: 1px solid #e4e4e7;
+    background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
@@ -5688,14 +5723,14 @@ const formatDraftTime = (iso?: string | null): string => {
 .kflex-global-brand-head strong {
     display: block;
     font-size: 13.8px;
-    color: var(--ink, #29271f);
+    color: var(--ink, #09090b);
     margin-bottom: 3px;
 }
 
 .kflex-global-brand-head p {
     margin: 0;
     font-size: 12px;
-    color: var(--muted, #888272);
+    color: var(--muted, #71717a);
     line-height: 1.45;
 }
 
@@ -5706,30 +5741,30 @@ const formatDraftTime = (iso?: string | null): string => {
 }
 
 .kflex-quick-line-btn {
-    border: 1px solid #d2c6ae;
+    border: 1px solid #e4e4e7;
     border-radius: 999px;
     padding: 6px 13px;
     font-size: 12px;
     font-weight: 700;
     background: #ffffff;
-    color: #463d2b;
+    color: #27272a;
     cursor: pointer;
     transition: all 0.18s ease;
-    box-shadow: 0 1px 3px rgba(41, 39, 31, 0.04);
+    box-shadow: 0 1px 3px rgba(9, 9, 11, 0.04);
 }
 
 .kflex-quick-line-btn:hover {
-    border-color: #18352e;
-    color: #18352e;
+    border-color: #09090b;
+    color: #09090b;
     background: #f3f7f5;
     transform: translateY(-1px);
 }
 
 .kflex-quick-line-btn.active {
-    background: linear-gradient(135deg, #18352e 0%, #23473b 100%);
-    border-color: #18352e;
-    color: #f5f1e8;
-    box-shadow: 0 4px 12px rgba(24, 53, 46, 0.18);
+    background: linear-gradient(135deg, #09090b 0%, #27272a 100%);
+    border-color: #09090b;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(9, 9, 11, 0.18);
 }
 
 .kflex-global-brand-pills {
@@ -5754,22 +5789,22 @@ const formatDraftTime = (iso?: string | null): string => {
         background 0.2s ease,
         box-shadow 0.22s ease,
         transform 0.2s ease;
-    box-shadow: 0 2px 6px rgba(41, 39, 31, 0.03);
+    box-shadow: 0 2px 6px rgba(9, 9, 11, 0.03);
 }
 
 .kflex-brand-pill:hover {
-    border-color: #b59a65;
+    border-color: #18181b;
     background: #fffdf9;
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(41, 39, 31, 0.08);
+    box-shadow: 0 8px 18px rgba(9, 9, 11, 0.08);
 }
 
 .kflex-brand-pill.checked {
-    border-color: #18352e;
+    border-color: #09090b;
     background: linear-gradient(135deg, #f3f8f5 0%, #ffffff 65%, #fbf7ee 100%);
     box-shadow:
-        0 0 0 1px rgba(24, 53, 46, 0.16),
-        0 8px 20px rgba(24, 53, 46, 0.1);
+        0 0 0 1px rgba(9, 9, 11, 0.16),
+        0 8px 20px rgba(9, 9, 11, 0.1);
 }
 
 .kflex-brand-pill-input {
@@ -5788,7 +5823,7 @@ const formatDraftTime = (iso?: string | null): string => {
     margin-top: 2px;
     border-radius: 7px;
     border: 1.5px solid #d5ccb9;
-    background: #faf7f0;
+    background: #fafafa;
     color: transparent;
     display: inline-flex;
     align-items: center;
@@ -5810,14 +5845,14 @@ const formatDraftTime = (iso?: string | null): string => {
 }
 
 .kflex-brand-pill:hover .kflex-brand-pill-check {
-    border-color: #b59a65;
+    border-color: #18181b;
 }
 
 .kflex-brand-pill.checked .kflex-brand-pill-check {
-    background: linear-gradient(135deg, #18352e 0%, #265344 100%);
-    border-color: #18352e;
-    color: #f5f1e8;
-    box-shadow: 0 3px 8px rgba(24, 53, 46, 0.22);
+    background: linear-gradient(135deg, #09090b 0%, #265344 100%);
+    border-color: #09090b;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(9, 9, 11, 0.22);
 }
 
 .kflex-brand-pill.checked .kflex-brand-pill-check svg {
@@ -5842,12 +5877,12 @@ const formatDraftTime = (iso?: string | null): string => {
 .kflex-brand-pill-info strong {
     font-size: 14px;
     font-weight: 800;
-    color: var(--ink, #29271f);
+    color: var(--ink, #09090b);
     letter-spacing: -0.01em;
 }
 
 .kflex-brand-pill.checked .kflex-brand-pill-info strong {
-    color: #18352e;
+    color: #09090b;
 }
 
 .kflex-brand-pill-code {
@@ -5866,8 +5901,8 @@ const formatDraftTime = (iso?: string | null): string => {
 }
 
 .kflex-brand-pill.checked .kflex-brand-pill-code {
-    background: #b59a65;
-    border-color: #b59a65;
+    background: #18181b;
+    border-color: #18181b;
     color: #ffffff;
 }
 
@@ -5876,11 +5911,11 @@ const formatDraftTime = (iso?: string | null): string => {
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    color: var(--muted, #888272);
+    color: var(--muted, #71717a);
 }
 
 .kflex-brand-pill-origin b {
-    color: var(--ink, #29271f);
+    color: var(--ink, #09090b);
     font-weight: 700;
 }
 
@@ -5894,13 +5929,13 @@ const formatDraftTime = (iso?: string | null): string => {
 }
 
 .kflex-brand-pill.checked .kflex-origin-dot {
-    background: #18352e;
-    box-shadow: 0 0 0 3px rgba(24, 53, 46, 0.16);
+    background: #09090b;
+    box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.16);
 }
 
 .kflex-brand-pill-desc {
     font-size: 11.5px;
-    color: var(--muted, #888272);
+    color: var(--muted, #71717a);
     line-height: 1.3;
 }
 
@@ -5908,18 +5943,18 @@ const formatDraftTime = (iso?: string | null): string => {
     display: inline-block;
     padding: 4px 8px;
     border-radius: 5px;
-    background: #f5f1e7;
-    border: 1px solid #e2d8c3;
+    background: #fafafa;
+    border: 1px solid #e4e4e7;
     font-weight: 600;
     font-size: 12px;
-    color: var(--ink, #29271f);
+    color: var(--ink, #09090b);
 }
 
 .kflex-readonly-origin {
     display: inline-block;
     font-size: 12px;
     font-weight: 500;
-    color: #463d2b;
+    color: #27272a;
 }
 
 .kflex-groups-container {
@@ -5929,11 +5964,11 @@ const formatDraftTime = (iso?: string | null): string => {
 }
 
 .kflex-group-card {
-    border: 1px solid #d5c7ad;
+    border: 1px solid #e4e4e7;
     border-radius: 12px;
-    background: #fcfaf5;
+    background: #ffffff;
     padding: 12px;
-    box-shadow: 0 2px 6px rgba(41, 39, 31, 0.04);
+    box-shadow: 0 2px 6px rgba(9, 9, 11, 0.04);
 }
 
 .kflex-group-bar {
@@ -5961,8 +5996,8 @@ const formatDraftTime = (iso?: string | null): string => {
     align-items: center;
     padding: 4px 10px;
     border-radius: 6px;
-    background: #18352e;
-    color: #f5f1e8;
+    background: #09090b;
+    color: #ffffff;
     font-weight: 700;
     font-size: 12px;
 }
@@ -5973,7 +6008,7 @@ const formatDraftTime = (iso?: string | null): string => {
     gap: 6px;
     font-size: 12.5px;
     font-weight: 600;
-    color: #463d2b;
+    color: #27272a;
     cursor: pointer;
     user-select: none;
 }
@@ -5989,19 +6024,19 @@ const formatDraftTime = (iso?: string | null): string => {
     font-weight: 700;
     text-transform: uppercase;
     background: #ffffff;
-    color: var(--ink, #29271f);
+    color: var(--ink, #09090b);
 }
 
 .kflex-group-title-input:focus {
     outline: none;
-    border-color: #b59a65;
-    box-shadow: 0 0 0 2px rgba(181, 154, 101, 0.16);
+    border-color: #18181b;
+    box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.16);
 }
 
 .kflex-group-no-title-hint {
     font-size: 12px;
     font-style: italic;
-    color: var(--muted, #888272);
+    color: var(--muted, #71717a);
 }
 
 .kflex-group-bar-right {
@@ -6043,7 +6078,7 @@ const formatDraftTime = (iso?: string | null): string => {
 
 .kflex-entry-table thead th {
     background: #f1ebe0;
-    color: #29271f;
+    color: #09090b;
     font-weight: 700;
     text-align: center;
     font-size: 11.5px;
@@ -6054,7 +6089,7 @@ const formatDraftTime = (iso?: string | null): string => {
     text-align: center;
     font-weight: 700;
     color: #5f5641;
-    background: #faf7f0;
+    background: #fafafa;
 }
 
 .kflex-cell-input,
@@ -6065,14 +6100,14 @@ const formatDraftTime = (iso?: string | null): string => {
     padding: 5px 6px;
     font-size: 12.5px;
     background: #ffffff;
-    color: var(--ink, #29271f);
+    color: var(--ink, #09090b);
 }
 
 .kflex-cell-input:focus,
 .kflex-cell-select:focus {
     outline: none;
-    border-color: #b59a65;
-    box-shadow: 0 0 0 2px rgba(181, 154, 101, 0.16);
+    border-color: #18181b;
+    box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.16);
 }
 
 .kflex-cell-subinput {
@@ -6082,8 +6117,8 @@ const formatDraftTime = (iso?: string | null): string => {
     border-radius: 4px;
     padding: 2px 5px;
     font-size: 11px;
-    color: var(--muted, #888272);
-    background: #faf7f0;
+    color: var(--muted, #71717a);
+    background: #fafafa;
 }
 
 .kflex-cell-sec {
@@ -6103,8 +6138,8 @@ const formatDraftTime = (iso?: string | null): string => {
 .kflex-entry-total {
     text-align: right;
     font-weight: 700;
-    color: var(--ink, #29271f);
-    background: #faf7f0;
+    color: var(--ink, #09090b);
+    background: #fafafa;
     white-space: nowrap;
 }
 
@@ -6121,8 +6156,8 @@ const formatDraftTime = (iso?: string | null): string => {
     height: 24px;
     border: 1px solid #d5ccb9;
     border-radius: 5px;
-    background: #faf7f0;
-    color: #463d2b;
+    background: #fafafa;
+    color: #27272a;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
@@ -6131,9 +6166,9 @@ const formatDraftTime = (iso?: string | null): string => {
 }
 
 .kflex-icon-btn:hover {
-    border-color: #18352e;
-    background: #eef4f1;
-    color: #18352e;
+    border-color: #09090b;
+    background: #f4f4f5;
+    color: #09090b;
 }
 
 .kflex-icon-btn.danger {
@@ -6445,10 +6480,13 @@ const formatDraftTime = (iso?: string | null): string => {
 
 .actions {
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .kb-export-action-group {
@@ -6498,43 +6536,43 @@ const formatDraftTime = (iso?: string | null): string => {
 .kb-import-btn {
     border-color: #c2d4cc !important;
     background: #f2f7f5 !important;
-    color: #18352e !important;
+    color: #09090b !important;
     font-weight: 700;
 }
 
 .kb-import-btn:hover:not(:disabled) {
-    border-color: #18352e !important;
+    border-color: #09090b !important;
     background: #e4efeb !important;
-    color: #122a24 !important;
+    color: #09090b !important;
 }
 
 .kb-draft-save-btn {
-    border-color: #18352e !important;
-    background: linear-gradient(135deg, #18352e 0%, #23473b 100%) !important;
-    color: #f5f1e8 !important;
+    border-color: #09090b !important;
+    background: linear-gradient(135deg, #09090b 0%, #27272a 100%) !important;
+    color: #ffffff !important;
     font-weight: 700;
-    box-shadow: 0 3px 10px rgba(24, 53, 46, 0.16);
+    box-shadow: 0 3px 10px rgba(9, 9, 11, 0.16);
 }
 
 .kb-draft-save-btn:hover:not(:disabled) {
-    background: linear-gradient(135deg, #122a24 0%, #1b382f 100%) !important;
-    border-color: #122a24 !important;
+    background: linear-gradient(135deg, #09090b 0%, #1b382f 100%) !important;
+    border-color: #09090b !important;
     color: #ffffff !important;
 }
 
 .kb-draft-list-toggle-btn.active {
-    border-color: #b59a65 !important;
+    border-color: #18181b !important;
     background: #f6efe0 !important;
     color: #5f4b23 !important;
 }
 
 .kb-quote-draft-bar-card {
     background: var(--surface, #fffdf8);
-    border: 1px solid var(--line, #e6dfd1);
+    border: 1px solid var(--line, #e4e4e7);
     border-radius: 14px;
     padding: 14px 16px;
     margin-bottom: 18px;
-    box-shadow: 0 6px 20px rgba(41, 39, 31, 0.04);
+    box-shadow: 0 6px 20px rgba(9, 9, 11, 0.04);
 }
 
 .kb-quote-draft-bar-top {
@@ -6567,9 +6605,9 @@ const formatDraftTime = (iso?: string | null): string => {
     height: 36px;
     padding: 0 12px;
     border-radius: 999px;
-    background: #f4efe4;
-    border: 1px solid #e2d8c3;
-    color: #5b4b2a;
+    background: #f4f4f5;
+    border: 1px solid #e4e4e7;
+    color: #09090b;
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
@@ -6577,9 +6615,9 @@ const formatDraftTime = (iso?: string | null): string => {
 }
 
 .kb-quote-draft-badge.editing {
-    background: #eef4f1;
-    border-color: #bfd3ca;
-    color: #18352e;
+    background: #f4f4f5;
+    border-color: #52525b;
+    color: #09090b;
 }
 
 .kb-quote-draft-title-input {
@@ -6587,11 +6625,11 @@ const formatDraftTime = (iso?: string | null): string => {
     min-width: 160px;
     height: 38px;
     padding: 0 13px;
-    border: 1px solid #d8cfbd;
+    border: 1px solid #e4e4e7;
     border-radius: 8px;
     background: #ffffff;
     font-size: 13px;
-    color: var(--ink, #29271f);
+    color: var(--ink, #09090b);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -6601,8 +6639,8 @@ const formatDraftTime = (iso?: string | null): string => {
 
 .kb-quote-draft-title-input:focus {
     outline: none;
-    border-color: var(--gold, #b59a65);
-    box-shadow: 0 0 0 3px rgba(181, 154, 101, 0.16);
+    border-color: var(--gold, #18181b);
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.16);
 }
 
 .kb-quote-draft-right-actions {
@@ -6635,7 +6673,7 @@ const formatDraftTime = (iso?: string | null): string => {
 .kb-quote-drafts-drawer-inner {
     margin-top: 14px;
     padding-top: 14px;
-    border-top: 1px dashed #dfd6c3;
+    border-top: 1px dashed #e4e4e7;
 }
 
 .kb-quote-drafts-drawer-head {
@@ -6652,19 +6690,19 @@ const formatDraftTime = (iso?: string | null): string => {
     align-items: center;
     gap: 7px;
     font-size: 13.5px;
-    color: var(--ink, #29271f);
+    color: var(--ink, #09090b);
 }
 
 .kb-quote-drafts-drawer-head small {
     font-size: 12px;
-    color: var(--muted, #888272);
+    color: var(--muted, #71717a);
 }
 
 .kb-quote-drafts-empty {
     padding: 16px;
     border-radius: 10px;
     background: #f8f5ed;
-    border: 1px dashed #dfd6c3;
+    border: 1px dashed #e4e4e7;
     color: #6b6352;
     font-size: 13px;
     text-align: center;
@@ -6684,9 +6722,9 @@ const formatDraftTime = (iso?: string | null): string => {
     justify-content: space-between;
     gap: 12px;
     padding: 11px 14px;
-    border: 1px solid #e6dfd1;
+    border: 1px solid #e4e4e7;
     border-radius: 10px;
-    background: #faf7f0;
+    background: #fafafa;
     flex-wrap: wrap;
     transition: border-color 0.2s ease, background 0.2s ease;
 }
@@ -6696,7 +6734,7 @@ const formatDraftTime = (iso?: string | null): string => {
 }
 
 .kb-quote-draft-item.active {
-    border-color: #18352e;
+    border-color: #09090b;
     background: #f1f6f4;
 }
 
@@ -6717,7 +6755,7 @@ const formatDraftTime = (iso?: string | null): string => {
 
 .kb-quote-draft-item-title-row strong {
     font-size: 13.5px;
-    color: var(--ink, #29271f);
+    color: var(--ink, #09090b);
 }
 
 .kb-quote-draft-type-tag {
@@ -6737,7 +6775,7 @@ const formatDraftTime = (iso?: string | null): string => {
 
 .kb-quote-draft-type-tag.kflex {
     background: #e6efe9;
-    color: #18352e;
+    color: #09090b;
 }
 
 .kb-quote-draft-item-meta {
@@ -6779,7 +6817,7 @@ const formatDraftTime = (iso?: string | null): string => {
         width: 100%;
         justify-content: flex-start;
         padding-top: 4px;
-        border-top: 1px dashed #e6dfd1;
+        border-top: 1px dashed #e4e4e7;
     }
 }
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { onMounted, onUnmounted, ref, watch } from 'vue';
 import {
     buildProductDetailUrl,
@@ -47,6 +47,15 @@ const handleClear = (): void => {
     items.value = [];
 };
 
+const onProductCardClick = (item: RecentlyViewedProductItem, event: MouseEvent): void => {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a, button, input, select, textarea')) {
+        return;
+    }
+
+    router.visit(buildProductDetailUrl(item));
+};
+
 onMounted(() => {
     refresh();
     window.addEventListener('kbuser-recently-viewed-updated', refresh);
@@ -70,7 +79,12 @@ onUnmounted(() => {
         </div>
 
         <div class="product-grid">
-            <article v-for="item in items" :key="item.id" class="product-card">
+            <article
+                v-for="item in items"
+                :key="item.id"
+                class="product-card"
+                @click="onProductCardClick(item, $event)"
+            >
                 <div class="product-photo">
                     <span class="pill">{{ item.category?.name ?? 'Thiết bị HVAC' }}</span>
                     <img
@@ -81,9 +95,9 @@ onUnmounted(() => {
                         loading="lazy"
                     >
                     <svg v-else class="product-placeholder" viewBox="0 0 110 110" fill="none" aria-hidden="true">
-                        <rect x="29" y="17" width="52" height="76" rx="12" fill="#d1d9c5" stroke="#879b7e" stroke-width="2" />
-                        <path d="M29 43h52v20H29z" fill="#345342" />
-                        <path d="M43 77h24" stroke="#879b7e" stroke-width="3" stroke-linecap="round" />
+                        <rect x="29" y="17" width="52" height="76" rx="12" fill="#f5e0c4" stroke="#a6484f" stroke-width="2" />
+                        <path d="M29 43h52v20H29z" fill="#790b13" />
+                        <path d="M43 77h24" stroke="#a6484f" stroke-width="3" stroke-linecap="round" />
                     </svg>
                 </div>
 
@@ -101,7 +115,7 @@ onUnmounted(() => {
                                 class="add-btn"
                                 type="button"
                                 :aria-label="`Thêm ${item.name} vào giỏ báo giá`"
-                                @click="emit('add-to-cart', item)"
+                                @click.stop="emit('add-to-cart', item)"
                             >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L22 8H6" />

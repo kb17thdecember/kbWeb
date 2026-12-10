@@ -243,9 +243,9 @@
 
 <style scoped>
     .rte {
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--line, #e4e4e7);
         border-radius: 9px;
-        background: #fff;
+        background: var(--surface, #ffffff);
         overflow: hidden;
     }
 
@@ -255,8 +255,8 @@
         align-items: center;
         gap: 4px;
         padding: 8px;
-        border-bottom: 1px solid #e5eaf2;
-        background: #f8fafc;
+        border-bottom: 1px solid #f4f4f5;
+        background: #fafafa;
     }
 
     .rte-toolbar button,
@@ -271,23 +271,25 @@
         border: 1px solid transparent;
         border-radius: 6px;
         background: transparent;
-        color: #334155;
+        color: #27272a;
         cursor: pointer;
     }
 
     .rte-toolbar button:hover,
     .rte-color:hover {
-        border-color: #cbd5e1;
-        background: #fff;
+        border-color: #18181b;
+        background: var(--surface, #ffffff);
+        color: #09090b;
     }
 
     .rte-toolbar select {
         height: 32px;
         max-width: 130px;
         padding: 0 6px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #e4e4e7;
         border-radius: 6px;
-        background: #fff;
+        background: var(--surface, #ffffff);
+        color: #09090b;
         font-size: 13px;
     }
 
@@ -304,7 +306,7 @@
         width: 1px;
         height: 20px;
         margin: 0 4px;
-        background: #e2e8f0;
+        background: #e4e4e7;
     }
 
     .rte-file {
@@ -319,11 +321,13 @@
         line-height: 1.7;
         outline: none;
         overflow-wrap: anywhere;
+        background: #ffffff;
+        color: #09090b;
     }
 
     .rte-body:empty::before {
         content: attr(data-placeholder);
-        color: #94a3b8;
+        color: #71717a;
     }
 
     .rte-body :deep(img) {
@@ -334,8 +338,8 @@
     .rte-body :deep(blockquote) {
         margin: 12px 0;
         padding-left: 14px;
-        border-left: 3px solid #cbd5e1;
-        color: #475569;
+        border-left: 3px solid #18181b;
+        color: #52525b;
     }
 
     .rte-body :deep(ul),
@@ -346,8 +350,8 @@
     .rte-status {
         margin: 0;
         padding: 6px 12px;
-        border-top: 1px solid #e5eaf2;
-        color: #64748b;
+        border-top: 1px solid #f4f4f5;
+        color: #71717a;
         font-size: 12px;
     }
 

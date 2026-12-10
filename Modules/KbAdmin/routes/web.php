@@ -191,6 +191,9 @@ Route::middleware([UseKbAdminRootView::class, EnsureAdminAuthenticated::class])
         Route::put('/products/{product}', [ProductController::class, 'update'])
             ->name('admin.products.update');
 
+        Route::patch('/products/{product}/featured', [ProductController::class, 'toggleFeatured'])
+            ->name('admin.products.toggle-featured');
+
         Route::delete('/products/{product}', [ProductController::class, 'destroy'])
             ->name('admin.products.destroy');
     });

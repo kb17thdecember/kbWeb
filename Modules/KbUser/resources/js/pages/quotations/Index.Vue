@@ -1302,7 +1302,7 @@ const kflexRenderRows = computed<KflexRenderRow[]>(() => {
 });
 
 const printKflexQuotationPdf = (): void => {
-    const printWindow = window.open('', '_blank', 'width=980,height=1180');
+    const printWindow = window.open('', '_blank', 'width=840,height=1180');
     if (!printWindow) {
         notifyToast('Vui lòng cho phép mở cửa sổ bật lên (Pop-up) để xuất báo giá PDF.');
         return;
@@ -1356,14 +1356,36 @@ const printKflexQuotationPdf = (): void => {
     <title>${escapeHtml(kflexQuoteForm.value.documentTitle)} - ${escapeHtml(kflexQuoteForm.value.projectName)}</title>
     <style>
         @page {
-            size: A4 portrait;
+            size: 210mm 297mm;
             margin: 0;
+        }
+        @media print {
+            @page {
+                size: 210mm 297mm;
+                margin: 0;
+            }
+            html, body {
+                width: 210mm !important;
+                max-width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+            }
+            .q-page-frame {
+                width: 210mm !important;
+                max-width: 210mm !important;
+                height: 297mm !important;
+                min-height: 297mm !important;
+                overflow: hidden !important;
+            }
         }
         * {
             box-sizing: border-box;
         }
         html, body {
             width: 210mm;
+            max-width: 210mm;
             margin: 0 auto;
             padding: 0;
             font-family: "Times New Roman", Times, serif;
@@ -1374,9 +1396,10 @@ const printKflexQuotationPdf = (): void => {
         }
         .q-page-frame {
             width: 210mm;
+            max-width: 210mm;
             min-height: 297mm;
             margin: 0 auto;
-            padding: 16mm 18mm;
+            padding: 14mm 14mm;
             page-break-after: avoid;
             break-after: avoid;
             page-break-inside: avoid;
@@ -1757,18 +1780,22 @@ const printKflexQuotationPdf = (): void => {
                 if (frame && sheet) {
                     var cs = window.getComputedStyle(frame);
                     var padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-                    var targetPagePx = (297 / 25.4) * 96;
-                    var availH = targetPagePx - padY - 4;
+                    var padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+                    var targetPageH = (297 / 25.4) * 96;
+                    var targetPageW = (210 / 25.4) * 96;
+                    var availH = targetPageH - padY - 4;
+                    var availW = targetPageW - padX + 1;
                     var rawH = sheet.scrollHeight;
+                    var rawW = sheet.scrollWidth;
 
-                    if (rawH > availH && availH > 0) {
-                        var low = 0.48;
+                    if ((rawH > availH || rawW > availW) && availH > 0) {
+                        var low = 0.45;
                         var high = 1.0;
-                        var best = 0.48;
+                        var best = 0.45;
                         for (var step = 0; step < 12; step++) {
                             var mid = (low + high) / 2;
                             sheet.style.setProperty('--s', String(mid));
-                            if (sheet.scrollHeight <= availH) {
+                            if (sheet.scrollHeight <= availH && sheet.scrollWidth <= availW) {
                                 best = mid;
                                 low = mid;
                             } else {
@@ -1807,10 +1834,14 @@ const printKflexQuotationPdf = (): void => {
                     }
                 }
 
-                setTimeout(function () {
-                    window.focus();
-                    window.print();
-                }, 150);
+                window.requestAnimationFrame(function () {
+                    window.requestAnimationFrame(function () {
+                        setTimeout(function () {
+                            window.focus();
+                            window.print();
+                        }, 120);
+                    });
+                });
             }
 
             if (pending.length === 0) {
@@ -2307,10 +2338,14 @@ const printQuotationPdf = (): void => {
                     }
                 }
 
-                setTimeout(function () {
-                    window.focus();
-                    window.print();
-                }, 150);
+                window.requestAnimationFrame(function () {
+                    window.requestAnimationFrame(function () {
+                        setTimeout(function () {
+                            window.focus();
+                            window.print();
+                        }, 120);
+                    });
+                });
             }
 
             if (pending.length === 0) {

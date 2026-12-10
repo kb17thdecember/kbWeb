@@ -56,15 +56,15 @@
     const maxDailyRequests = computed(() => Math.max(1, ...props.recentRequests.map((day) => day.count)));
     const maxDailyVisits = computed(() => Math.max(1, ...props.recentVisits.map((day) => day.count)));
     const requestStatuses = computed(() => [
-        { label: 'Mới', description: 'Chờ tiếp nhận', color: '#18352e', count: props.requestStatuses.pending },
-        { label: 'Đang xử lý', description: 'Đang theo dõi', color: '#b59a65', count: props.requestStatuses.processing },
-        { label: 'Đã xử lý', description: 'Đã hoàn tất', color: '#66805a', count: props.requestStatuses.resolved },
+        { label: 'Mới', description: 'Chờ tiếp nhận', color: '#18181b', count: props.requestStatuses.pending },
+        { label: 'Đang xử lý', description: 'Đang theo dõi', color: '#f59e0b', count: props.requestStatuses.processing },
+        { label: 'Đã xử lý', description: 'Đã hoàn tất', color: '#10b981', count: props.requestStatuses.resolved },
     ]);
     const visitMetrics = computed(() => [
-        { label: 'Hôm nay', description: 'Lượt truy cập trong ngày', color: '#18352e', count: props.visitOverview?.today ?? 0 },
-        { label: '7 ngày gần nhất', description: 'Tổng lượt truy cập trong tuần', color: '#b59a65', count: props.visitOverview?.lastSevenDays ?? 0 },
-        { label: 'Thiết bị / Phiên duy nhất', description: 'Số khách truy cập khác nhau', color: '#66805a', count: props.visitOverview?.uniqueSessions ?? 0 },
-        { label: 'Tổng lượt truy cập', description: 'Toàn thời gian ghi nhận trên hệ thống', color: '#8e7443', count: props.visitOverview?.total ?? 0 },
+        { label: 'Hôm nay', description: 'Lượt truy cập trong ngày', color: '#18181b', count: props.visitOverview?.today ?? 0 },
+        { label: '7 ngày gần nhất', description: 'Tổng lượt truy cập trong tuần', color: '#6366f1', count: props.visitOverview?.lastSevenDays ?? 0 },
+        { label: 'Thiết bị / Phiên duy nhất', description: 'Số khách truy cập khác nhau', color: '#10b981', count: props.visitOverview?.uniqueSessions ?? 0 },
+        { label: 'Tổng lượt truy cập', description: 'Toàn thời gian ghi nhận trên hệ thống', color: '#71717a', count: props.visitOverview?.total ?? 0 },
     ]);
 </script>
 

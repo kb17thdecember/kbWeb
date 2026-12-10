@@ -82,6 +82,90 @@ class SiteSetting extends Model
             'hero_banner_2_image' => '',
             'hero_banner_3_image' => '',
             'hero_banners' => '',
+            'home_hero_kicker' => 'THẾ HỆ MỚI',
+            'home_hero_title_line1' => 'CHUẨN MỰC',
+            'home_hero_title_line2' => 'VẬT TƯ HVAC',
+            'home_hero_tagline' => "Giải pháp nhiệt & bảo ôn\nchuyển động cùng công trình của bạn.",
+            'home_manifesto_quote' => "Less loss.\nMore life.",
+            'home_manifesto_desc' => 'Chúng tôi định vị là cầu nối kỹ thuật tin cậy giữa các thương hiệu vật tư hàng đầu thế giới với chủ đầu tư, tư vấn thiết kế và tổng thầu cơ điện MEP tại Việt Nam.',
+            'home_about_heading' => "Từ bản vẽ kỹ thuật đến\ncông trình thực tế.",
+            'home_about_lead' => 'Thay vì chỉ cung cấp sản phẩm đơn lẻ, HVAC Mart tập trung chuẩn hóa giải pháp cách nhiệt, cấp nước nóng và vật tư HVAC đồng bộ — giúp đội ngũ dự án rút ngắn thời gian tra cứu, kiểm soát chi phí và đảm bảo hồ sơ nghiệm thu.',
+            'home_quote_text' => 'Một đối tác cung ứng tốt không chỉ giao đúng hàng — mà còn giúp đội dự án chọn đúng giải pháp ngay từ bản vẽ đầu tiên.',
+            'about_intro_eyebrow' => 'HVAC MART / HỒ SƠ NĂNG LỰC & ĐỊNH HƯỚNG',
+            'about_intro_title' => 'Về chúng tôi',
+            'about_intro_description' => 'Đối tác cung ứng chuyên sâu vật liệu bảo ôn K-FLEX, giải pháp nước nóng Ariston và vật tư cơ điện MEP — chuẩn xác thông số, minh bạch hồ sơ CO/CQ và đồng hành sát sao cùng tiến độ từng công trình.',
+            'about_story_title' => 'Giải pháp vật tư chuẩn kỹ thuật cho công trình hiện đại.',
+            'about_story_paragraph_1' => 'Trong các dự án xây dựng từ dân dụng đến công nghiệp, chất lượng vật tư bảo ôn và thiết bị nhiệt lạnh quyết định trực tiếp đến hiệu suất tiêu thụ năng lượng, độ bền hệ thống và sự an toàn trong suốt vòng đời vận hành của tòa nhà.',
+            'about_story_paragraph_2' => 'HVAC Mart được xây dựng nhằm mang đến cho chủ đầu tư, đơn vị tư vấn thiết kế và nhà thầu cơ điện (MEP) một đầu mối cung ứng chuyên nghiệp: nơi mỗi sản phẩm đều đi kèm thông số kỹ thuật rõ ràng, hồ sơ chứng chỉ minh bạch và dịch vụ điều phối bám sát thực tế công trường.',
+            'about_dossier_title' => 'Con số & Cam kết vận hành',
+            'about_dossier_description' => 'Hệ thống danh mục được chuẩn hóa giúp rút ngắn thời gian tra cứu thông số, trình duyệt vật tư và lập dự toán cho từng gói thầu.',
+            'about_vision_title' => 'Trở thành chuẩn mực cung ứng vật tư kỹ thuật HVAC & MEP minh bạch tại Việt Nam',
+            'about_vision_summary' => 'HVAC Mart định vị là cầu nối kỹ thuật đáng tin cậy giữa các thương hiệu vật tư hàng đầu thế giới và đội ngũ chủ đầu tư, tư vấn thiết kế, tổng thầu cơ điện tại Việt Nam.',
+            'about_vision_points' => implode("\n", [
+                'Chuẩn hóa danh mục vật tư cách nhiệt, cấp nước nóng và phụ kiện HVAC theo tiêu chuẩn quốc tế.',
+                'Xây dựng hệ sinh thái tra cứu thông số kỹ thuật, catalogue và hồ sơ trình duyệt nhanh chóng.',
+                'Đồng hành dài hạn cùng sự phát triển bền vững và tiết kiệm năng lượng của công trình hiện đại.',
+            ]),
+            'about_mission_title' => 'Cung cấp đúng giải pháp kỹ thuật, đủ hồ sơ pháp lý và kịp tiến độ thi công',
+            'about_mission_summary' => 'Chúng tôi không chỉ phân phối sản phẩm đơn thuần mà giải quyết trọn vẹn bài toán cung ứng vật tư từ giai đoạn thiết kế cơ sở, lập dự toán BOQ đến nghiệm thu bàn giao.',
+            'about_mission_points' => implode("\n", [
+                'Tư vấn lựa chọn đúng chủng loại, độ dày bảo ôn và công suất thiết bị sát với điều kiện vận hành.',
+                'Đảm bảo tính đồng bộ giữa hàng hóa thực tế giao tại công trường và hồ sơ đệ trình (Material Submittal).',
+                'Tối ưu chi phí đầu tư và giảm thiểu rủi ro phát sinh nhờ kế hoạch giao hàng linh hoạt theo từng đợt.',
+            ]),
+            'about_values_title' => 'Chính xác kỹ thuật — Minh bạch nguồn gốc — Trách nhiệm đến cùng',
+            'about_values_summary' => 'Mỗi lô hàng xuất kho đều gắn liền với cam kết về xuất xứ chính hãng, thông số kiểm định rõ ràng và sự đồng hành xuyên suốt của đội ngũ chuyên viên.',
+            'about_values_points' => implode("\n", [
+                'Chính trực trong báo giá, quy cách sản phẩm và chứng từ xuất xứ CO/CQ.',
+                'Chủ động phối hợp xử lý các yêu cầu phát sinh tại công trường của nhà thầu MEP.',
+                'Lấy hiệu quả vận hành lâu dài và độ an toàn của công trình làm thước đo chất lượng dịch vụ.',
+            ]),
+            'about_milestones' => json_encode([
+                [
+                    'step' => 'GIAI ĐOẠN 01',
+                    'title' => 'Định hình chuyên môn Vật tư Nhiệt lạnh & Cơ điện',
+                    'desc' => 'Tập trung sâu vào hai mảng cốt lõi: vật liệu bảo ôn cách nhiệt K-FLEX và thiết bị nước nóng Ariston, xây dựng nền tảng hiểu biết kỹ thuật vững chắc cho từng dòng sản phẩm.',
+                ],
+                [
+                    'step' => 'GIAI ĐOẠN 02',
+                    'title' => 'Chuẩn hóa quy trình Cung ứng cho Nhà thầu MEP',
+                    'desc' => 'Phát triển quy trình hỗ trợ dự án chuyên nghiệp: từ bóc tách BOQ, đối chiếu thông số thiết kế, chuẩn bị hồ sơ trình duyệt đến điều phối giao hàng theo tiến độ công trường.',
+                ],
+                [
+                    'step' => 'GIAI ĐOẠN 03',
+                    'title' => 'Mở rộng mạng lưới Dự án Thương mại & Công nghiệp',
+                    'desc' => 'Đồng hành cung ứng vật tư cho hàng loạt công trình chung cư cao tầng, tòa nhà văn phòng – khách sạn, bệnh viện và nhà máy sản xuất tại nhiều tỉnh thành trên khắp cả nước.',
+                ],
+                [
+                    'step' => 'GIAI ĐOẠN 04',
+                    'title' => 'Số hóa Trải nghiệm Tra cứu Kỹ thuật & Báo giá B2B',
+                    'desc' => 'Ra mắt nền tảng HVAC Mart trực tuyến tích hợp công cụ tính chọn kỹ thuật HVAC, thư viện Catalogue PDF, so sánh thông số sản phẩm và quản lý giỏ báo giá dự án nhanh chóng.',
+                ],
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '[]',
+            'about_faqs' => json_encode([
+                [
+                    'question' => 'HVAC Mart có cung cấp đầy đủ hồ sơ CO/CQ và chứng chỉ chống cháy để nghiệm thu dự án không?',
+                    'answer' => 'Có. Đối với mọi đơn hàng dự án, HVAC Mart cung cấp đầy đủ bộ hồ sơ gồm: Catalogue kỹ thuật (TDS), tài liệu an toàn vật liệu (SDS), các báo cáo thử nghiệm chống cháy (FM Approved, UL94 V-0, BS 476 Part 6 & 7 Class 0, ASTM E84 tùy dòng K-FLEX), cùng chứng nhận xuất xứ (CO) và chứng nhận chất lượng (CQ) khớp với lô hàng thực tế bàn giao.',
+                ],
+                [
+                    'question' => 'Nhà thầu gửi bảng khối lượng (BOQ) hoặc bản vẽ thiết kế thì bao lâu nhận được báo giá?',
+                    'answer' => 'Ngay khi tiếp nhận BOQ hoặc yêu cầu kỹ thuật qua trang Liên hệ (hỗ trợ đính kèm file Excel, PDF, Word), đội ngũ kỹ thuật của HVAC Mart sẽ rà soát quy cách, đối chiếu tiêu chuẩn thiết kế và phản hồi bảng chào giá chi tiết trong vòng 4 – 24 giờ làm việc.',
+                ],
+                [
+                    'question' => 'HVAC Mart có hỗ trợ giao hàng thành nhiều đợt theo tiến độ thi công công trường không?',
+                    'answer' => 'Hoàn toàn hỗ trợ. Chúng tôi hiểu đặc thù mặt bằng kho bãi tại công trường thường hạn chế, do đó HVAC Mart phối hợp cùng Ban chỉ huy công trường lên lịch giao hàng theo từng giai đoạn (theo tầng hoặc theo phân khu), đảm bảo vật tư luôn sẵn sàng đúng thời điểm lắp đặt.',
+                ],
+                [
+                    'question' => 'Làm sao để lựa chọn đúng dòng bảo ôn K-FLEX (ST, M-Flex hay K-Protect) cho từng hạng mục?',
+                    'answer' => 'Việc lựa chọn phụ thuộc vào nhiệt độ môi chất, độ ẩm môi trường, vị trí lắp đặt (trong nhà, ngoài trời hay trục kỹ thuật) và yêu cầu an toàn cháy của chủ đầu tư. Đội ngũ HVAC Mart sẽ hỗ trợ đối chiếu thông số kỹ thuật từng dòng và cung cấp bảng tính độ dày bảo ôn chống đọng sương phù hợp.',
+                ],
+                [
+                    'question' => 'Chính sách bảo hành đối với bình nước nóng Ariston và vật tư K-FLEX được áp dụng như thế nào?',
+                    'answer' => 'Tất cả sản phẩm do HVAC Mart phân phối đều là hàng chính hãng 100% và được hưởng đầy đủ chế độ bảo hành theo tiêu chuẩn của nhà sản xuất Ariston và K-FLEX. Đối với dự án, chúng tôi hỗ trợ tổng hợp danh mục serial/model và hướng dẫn quy trình kích hoạt, tra cứu bảo hành minh bạch khi bàn giao cho cư dân hoặc ban quản lý tòa nhà.',
+                ],
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '[]',
+            'about_cta_title' => "Sẵn sàng đồng hành cùng\ndự án tiếp theo của bạn.",
+            'about_cta_description' => 'Gửi danh mục vật tư (BOQ) hoặc liên hệ trực tiếp để nhận tư vấn kỹ thuật, bộ hồ sơ trình duyệt mẫu và báo giá tối ưu theo tiến độ công trình.',
         ];
     }
 

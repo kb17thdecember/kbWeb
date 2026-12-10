@@ -259,9 +259,9 @@
         gap: 12px;
         min-height: 62px;
         padding: 12px 14px;
-        border: 1px dashed #cbd5e1;
+        border: 1px dashed #18181b;
         border-radius: 9px;
-        background: #f8fafc;
+        background: #fafafa;
         cursor: pointer;
     }
 
@@ -291,7 +291,7 @@
         width: min(220px, 100%);
         max-height: 160px;
         object-fit: contain;
-        border: 1px solid #e5eaf2;
+        border: 1px solid #e4e4e7;
         border-radius: 9px;
     }
 

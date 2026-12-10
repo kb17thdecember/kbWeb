@@ -21,6 +21,7 @@ type ProductCategory = {
 
 type Product = {
     id: number;
+    slug?: string;
     name: string;
     product_title: string | null;
     description: string;
@@ -49,6 +50,7 @@ type QuoteRecord = {
 const props = defineProps<{
     initialCartCount: number;
     activePage?: string;
+    minimal?: boolean;
 }>();
 
 const page = usePage<{
@@ -323,6 +325,11 @@ const onOpenAuthEvent = (event: Event): void => {
     openAuthModal(detail?.mode ?? 'login');
 };
 
+const onOpenAccountEvent = (event: Event): void => {
+    const detail = (event as CustomEvent<{ tab?: 'profile' | 'quotes' | 'wishlist' }>).detail;
+    void openAccountModal(detail?.tab ?? 'profile');
+};
+
 const signOut = (): void => {
     isUserMenuOpen.value = false;
     router.post('/logout');
@@ -403,6 +410,9 @@ const formatPrice = (price: number): string =>
     price > 0 ? `${new Intl.NumberFormat('vi-VN').format(price)}₫` : 'Liên hệ';
 
 const productImage = (product: Product): string | null => product.image[0] ?? null;
+
+const productDetailUrl = (product: Product): string =>
+    `/products/${encodeURIComponent(product.slug || String(product.id))}`;
 
 const requestQuote = (): void => {
     if (props.activePage === 'home') {
@@ -755,6 +765,7 @@ onMounted(() => {
     window.addEventListener('kbuser-cart-updated', refreshCart);
     window.addEventListener('kbuser-cart-open', openCart);
     window.addEventListener('kbuser-auth-open', onOpenAuthEvent);
+    window.addEventListener('kbuser-account-open', onOpenAccountEvent);
     window.addEventListener('keydown', onEscape);
     document.addEventListener('mousedown', onDocumentPointerDown);
     document.addEventListener('visibilitychange', refreshCart);
@@ -765,6 +776,7 @@ onUnmounted(() => {
     window.removeEventListener('kbuser-cart-updated', refreshCart);
     window.removeEventListener('kbuser-cart-open', openCart);
     window.removeEventListener('kbuser-auth-open', onOpenAuthEvent);
+    window.removeEventListener('kbuser-account-open', onOpenAccountEvent);
     window.removeEventListener('keydown', onEscape);
     document.removeEventListener('mousedown', onDocumentPointerDown);
     document.removeEventListener('visibilitychange', refreshCart);
@@ -776,8 +788,9 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div ref="navbarToolsRef" class="navbar-tools">
+    <div ref="navbarToolsRef" class="navbar-tools" :class="{ 'is-minimal': props.minimal }">
         <button
+            v-if="!props.minimal"
             class="icon-btn"
             id="themeToggle"
             type="button"
@@ -795,6 +808,7 @@ onUnmounted(() => {
         </button>
 
         <Link
+            v-if="!props.minimal"
             class="icon-btn"
             id="quotationBuilderToggle"
             :href="quotationEntryHref"
@@ -813,6 +827,7 @@ onUnmounted(() => {
         </Link>
 
         <button
+            v-if="!props.minimal"
             class="icon-btn"
             id="calculatorToggle"
             type="button"
@@ -872,7 +887,7 @@ onUnmounted(() => {
                         v-for="product in searchResults"
                         :key="product.id"
                         class="navbar-search-result"
-                        :href="`/products?search=${encodeURIComponent(searchQuery.trim())}#products`"
+                        :href="productDetailUrl(product)"
                         role="option"
                         @click="isSearchOpen = false"
                     >
@@ -908,7 +923,7 @@ onUnmounted(() => {
             <span class="cart-count" id="cartCount">{{ cartCount }}</span>
         </button>
 
-        <div v-if="authUser" class="kb-user-menu-wrap">
+        <div v-if="!props.minimal && authUser" class="kb-user-menu-wrap">
             <button
                 class="kb-user-trigger"
                 type="button"
@@ -955,7 +970,7 @@ onUnmounted(() => {
         </div>
 
         <button
-            v-else
+            v-else-if="!props.minimal"
             id="userAuthOpen"
             class="kb-auth-trigger"
             type="button"
@@ -1248,10 +1263,10 @@ onUnmounted(() => {
                                     <div
                                         v-if="quote.quotation_url || quote.admin_note"
                                         class="kb-quote-response"
-                                        style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(30,51,40,0.06);border:1px solid rgba(30,51,40,0.16);"
+                                        style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(121,11,19,0.06);border:1px solid rgba(121,11,19,0.16);"
                                     >
                                         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-                                            <strong style="font-size:13px;color:#1e3328;">📄 Phản hồi báo giá từ HVAC Mart</strong>
+                                            <strong style="font-size:13px;color:#790b13;">📄 Phản hồi báo giá từ HVAC Mart</strong>
                                             <small v-if="quote.quoted_at" style="color:#666;">{{ formatDate(quote.quoted_at) }}</small>
                                         </div>
                                         <p v-if="quote.admin_note" style="margin:4px 0 8px;font-size:13px;white-space:pre-line;">{{ quote.admin_note }}</p>

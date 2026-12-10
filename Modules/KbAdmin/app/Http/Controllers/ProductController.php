@@ -46,6 +46,8 @@ class ProductController extends Controller
             ->get(['id', 'name', 'parent_id']);
         $products = Product::query()
             ->with(['category:id,name', 'subcategory:id,name', 'images'])
+            ->orderByRaw('CASE WHEN tag = ? THEN 0 ELSE 1 END', [Product::TAG_FEATURED])
+            ->latest('id')
             ->get();
 
         return Inertia::render('products/Index', [
@@ -118,6 +120,20 @@ class ProductController extends Controller
 
         $product->update($validated);
         $product->syncImageInputs($images, 'products');
+
+        return to_route('admin.products.index');
+    }
+
+    /**
+     * Toggle featured status for the specified product.
+     */
+    public function toggleFeatured(Product $product): RedirectResponse
+    {
+        $nextTag = (int) $product->tag === Product::TAG_FEATURED
+            ? Product::TAG_REGULAR
+            : Product::TAG_FEATURED;
+
+        $product->update(['tag' => $nextTag]);
 
         return to_route('admin.products.index');
     }

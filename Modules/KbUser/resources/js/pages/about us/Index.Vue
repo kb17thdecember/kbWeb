@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import UserLayout from '../../layout/UserLayout.Vue';
 
@@ -12,9 +12,101 @@ type AboutStats = {
 
 type SectionKey = 'story' | 'capabilities' | 'brands' | 'standards' | 'milestones' | 'faq';
 
+type MilestoneItem = {
+    step: string;
+    title: string;
+    desc: string;
+};
+
+type FaqItem = {
+    question: string;
+    answer: string;
+};
+
 const props = defineProps<{
     stats?: AboutStats;
 }>();
+
+const page = usePage<{
+    siteSettings?: Record<string, string>;
+}>();
+
+const siteSettings = computed<Record<string, string>>(() => page.props.siteSettings ?? {});
+const companyName = computed(() => siteSettings.value.company_name || 'HVAC Mart');
+
+const splitLines = (raw: string | undefined, fallback: string[]): string[] => {
+    const lines = (raw || '')
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+    return lines.length > 0 ? lines : fallback;
+};
+
+const splitTwoLines = (raw: string | undefined, fallback1: string, fallback2: string): [string, string] => {
+    const lines = (raw || '')
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+    if (lines.length >= 2) {
+        return [lines[0], lines.slice(1).join(' ')];
+    }
+
+    if (lines.length === 1) {
+        return [lines[0], ''];
+    }
+
+    return [fallback1, fallback2];
+};
+
+const introEyebrow = computed(
+    () => siteSettings.value.about_intro_eyebrow || 'HVAC MART / HỒ SƠ NĂNG LỰC & ĐỊNH HƯỚNG',
+);
+const introTitle = computed(() => siteSettings.value.about_intro_title || 'Về chúng tôi');
+const introDescription = computed(
+    () =>
+        siteSettings.value.about_intro_description ||
+        'Đối tác cung ứng chuyên sâu vật liệu bảo ôn K-FLEX, giải pháp nước nóng Ariston và vật tư cơ điện MEP — chuẩn xác thông số, minh bạch hồ sơ CO/CQ và đồng hành sát sao cùng tiến độ từng công trình.',
+);
+const storyTitle = computed(
+    () => siteSettings.value.about_story_title || 'Giải pháp vật tư chuẩn kỹ thuật cho công trình hiện đại.',
+);
+const storyParagraph1 = computed(
+    () =>
+        siteSettings.value.about_story_paragraph_1 ||
+        'Trong các dự án xây dựng từ dân dụng đến công nghiệp, chất lượng vật tư bảo ôn và thiết bị nhiệt lạnh quyết định trực tiếp đến hiệu suất tiêu thụ năng lượng, độ bền hệ thống và sự an toàn trong suốt vòng đời vận hành của tòa nhà.',
+);
+const storyParagraph2 = computed(
+    () =>
+        siteSettings.value.about_story_paragraph_2 ||
+        'HVAC Mart được xây dựng nhằm mang đến cho chủ đầu tư, đơn vị tư vấn thiết kế và nhà thầu cơ điện (MEP) một đầu mối cung ứng chuyên nghiệp: nơi mỗi sản phẩm đều đi kèm thông số kỹ thuật rõ ràng, hồ sơ chứng chỉ minh bạch và dịch vụ điều phối bám sát thực tế công trường.',
+);
+const dossierTitle = computed(() => siteSettings.value.about_dossier_title || 'Con số & Cam kết vận hành');
+const dossierDescription = computed(
+    () =>
+        siteSettings.value.about_dossier_description ||
+        'Hệ thống danh mục được chuẩn hóa giúp rút ngắn thời gian tra cứu thông số, trình duyệt vật tư và lập dự toán cho từng gói thầu.',
+);
+const ctaTitleLines = computed(() =>
+    splitTwoLines(
+        siteSettings.value.about_cta_title,
+        'Sẵn sàng đồng hành cùng',
+        'dự án tiếp theo của bạn.',
+    ),
+);
+const ctaDescription = computed(
+    () =>
+        siteSettings.value.about_cta_description ||
+        'Gửi danh mục vật tư (BOQ) hoặc liên hệ trực tiếp để nhận tư vấn kỹ thuật, bộ hồ sơ trình duyệt mẫu và báo giá tối ưu theo tiến độ công trình.',
+);
+const hotlineHref = computed(() => {
+    const raw = siteSettings.value.hotline || '0979.807.234';
+    const digits = raw.replace(/[^0-9+]/g, '');
+
+    return `tel:${digits || '0979807234'}`;
+});
+const emailHref = computed(() => `mailto:${siteSettings.value.contact_email || 'kbnguyen0311@gmail.com'}`);
 
 const activeSection = ref<SectionKey>('story');
 const activePhilosophy = ref<'vision' | 'mission' | 'values'>('vision');
@@ -71,43 +163,52 @@ const metrics = computed(() => [
     },
 ]);
 
-const philosophyTabs = {
+const philosophyTabs = computed(() => ({
     vision: {
         badge: '01 · STRATEGIC VISION',
-        title: 'Trở thành chuẩn mực cung ứng vật tư kỹ thuật HVAC & MEP minh bạch tại Việt Nam',
+        title:
+            siteSettings.value.about_vision_title ||
+            'Trở thành chuẩn mực cung ứng vật tư kỹ thuật HVAC & MEP minh bạch tại Việt Nam',
         summary:
+            siteSettings.value.about_vision_summary ||
             'HVAC Mart định vị là cầu nối kỹ thuật đáng tin cậy giữa các thương hiệu vật tư hàng đầu thế giới và đội ngũ chủ đầu tư, tư vấn thiết kế, tổng thầu cơ điện tại Việt Nam.',
-        points: [
+        points: splitLines(siteSettings.value.about_vision_points, [
             'Chuẩn hóa danh mục vật tư cách nhiệt, cấp nước nóng và phụ kiện HVAC theo tiêu chuẩn quốc tế.',
             'Xây dựng hệ sinh thái tra cứu thông số kỹ thuật, catalogue và hồ sơ trình duyệt nhanh chóng.',
             'Đồng hành dài hạn cùng sự phát triển bền vững và tiết kiệm năng lượng của công trình hiện đại.',
-        ],
+        ]),
     },
     mission: {
         badge: '02 · CORE MISSION',
-        title: 'Cung cấp đúng giải pháp kỹ thuật, đủ hồ sơ pháp lý và kịp tiến độ thi công',
+        title:
+            siteSettings.value.about_mission_title ||
+            'Cung cấp đúng giải pháp kỹ thuật, đủ hồ sơ pháp lý và kịp tiến độ thi công',
         summary:
+            siteSettings.value.about_mission_summary ||
             'Chúng tôi không chỉ phân phối sản phẩm đơn thuần mà giải quyết trọn vẹn bài toán cung ứng vật tư từ giai đoạn thiết kế cơ sở, lập dự toán BOQ đến nghiệm thu bàn giao.',
-        points: [
+        points: splitLines(siteSettings.value.about_mission_points, [
             'Tư vấn lựa chọn đúng chủng loại, độ dày bảo ôn và công suất thiết bị sát với điều kiện vận hành.',
             'Đảm bảo tính đồng bộ giữa hàng hóa thực tế giao tại công trường và hồ sơ đệ trình (Material Submittal).',
             'Tối ưu chi phí đầu tư và giảm thiểu rủi ro phát sinh nhờ kế hoạch giao hàng linh hoạt theo từng đợt.',
-        ],
+        ]),
     },
     values: {
         badge: '03 · CORE VALUES',
-        title: 'Chính xác kỹ thuật — Minh bạch nguồn gốc — Trách nhiệm đến cùng',
+        title:
+            siteSettings.value.about_values_title ||
+            'Chính xác kỹ thuật — Minh bạch nguồn gốc — Trách nhiệm đến cùng',
         summary:
+            siteSettings.value.about_values_summary ||
             'Mỗi lô hàng xuất kho đều gắn liền với cam kết về xuất xứ chính hãng, thông số kiểm định rõ ràng và sự đồng hành xuyên suốt của đội ngũ chuyên viên.',
-        points: [
+        points: splitLines(siteSettings.value.about_values_points, [
             'Chính trực trong báo giá, quy cách sản phẩm và chứng từ xuất xứ CO/CQ.',
             'Chủ động phối hợp xử lý các yêu cầu phát sinh tại công trường của nhà thầu MEP.',
             'Lấy hiệu quả vận hành lâu dài và độ an toàn của công trình làm thước đo chất lượng dịch vụ.',
-        ],
+        ]),
     },
-};
+}));
 
-const currentPhilosophy = computed(() => philosophyTabs[activePhilosophy.value]);
+const currentPhilosophy = computed(() => philosophyTabs.value[activePhilosophy.value]);
 
 const capabilityItems = [
     {
@@ -264,7 +365,7 @@ const complianceCards = [
     },
 ];
 
-const milestones = [
+const defaultMilestones: MilestoneItem[] = [
     {
         step: 'GIAI ĐOẠN 01',
         title: 'Định hình chuyên môn Vật tư Nhiệt lạnh & Cơ điện',
@@ -286,6 +387,33 @@ const milestones = [
         desc: 'Ra mắt nền tảng HVAC Mart trực tuyến tích hợp công cụ tính chọn kỹ thuật HVAC, thư viện Catalogue PDF, so sánh thông số sản phẩm và quản lý giỏ báo giá dự án nhanh chóng.',
     },
 ];
+
+const milestones = computed<MilestoneItem[]>(() => {
+    const raw = siteSettings.value.about_milestones;
+    if (raw) {
+        try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                const valid = parsed
+                    .filter((item): item is Partial<MilestoneItem> => typeof item === 'object' && item !== null)
+                    .map((item, idx) => ({
+                        step: String(item.step || `GIAI ĐOẠN ${String(idx + 1).padStart(2, '0')}`).trim(),
+                        title: String(item.title || '').trim(),
+                        desc: String(item.desc || '').trim(),
+                    }))
+                    .filter((item) => item.title || item.desc);
+
+                if (valid.length > 0) {
+                    return valid;
+                }
+            }
+        } catch {
+            // Fallback to default milestones
+        }
+    }
+
+    return defaultMilestones;
+});
 
 const clientTracks = [
     {
@@ -316,7 +444,7 @@ const clientTracks = [
     },
 ];
 
-const faqs = [
+const defaultFaqs: FaqItem[] = [
     {
         question: 'HVAC Mart có cung cấp đầy đủ hồ sơ CO/CQ và chứng chỉ chống cháy để nghiệm thu dự án không?',
         answer:
@@ -344,6 +472,32 @@ const faqs = [
     },
 ];
 
+const faqs = computed<FaqItem[]>(() => {
+    const raw = siteSettings.value.about_faqs;
+    if (raw) {
+        try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                const valid = parsed
+                    .filter((item): item is Partial<FaqItem> => typeof item === 'object' && item !== null)
+                    .map((item) => ({
+                        question: String(item.question || '').trim(),
+                        answer: String(item.answer || '').trim(),
+                    }))
+                    .filter((item) => item.question || item.answer);
+
+                if (valid.length > 0) {
+                    return valid;
+                }
+            }
+        } catch {
+            // Fallback to default FAQs
+        }
+    }
+
+    return defaultFaqs;
+});
+
 const toggleFaq = (index: number): void => {
     openFaqIndex.value = openFaqIndex.value === index ? null : index;
 };
@@ -351,7 +505,7 @@ const toggleFaq = (index: number): void => {
 
 <template>
     <div>
-        <Head title="HVAC Mart | Về chúng tôi — Hồ sơ năng lực & Giải pháp vật tư MEP" />
+        <Head :title="`${companyName} | ${introTitle} — Hồ sơ năng lực & Giải pháp vật tư MEP`" />
 
         <UserLayout :cart-count="0" active-page="about">
             <main class="kb-about-page">
@@ -359,13 +513,9 @@ const toggleFaq = (index: number): void => {
                 <section class="page-intro" aria-live="polite">
                     <div class="wrap page-intro-inner">
                         <div>
-                            <div class="eyebrow"><span class="dot"></span> HVAC MART / HỒ SƠ NĂNG LỰC &amp; ĐỊNH HƯỚNG</div>
-                            <h1>Về chúng tôi</h1>
-                            <p>
-                                Đối tác cung ứng chuyên sâu vật liệu bảo ôn K-FLEX, giải pháp nước nóng Ariston
-                                và vật tư cơ điện MEP — chuẩn xác thông số, minh bạch hồ sơ CO/CQ và đồng hành
-                                sát sao cùng tiến độ từng công trình.
-                            </p>
+                            <div class="eyebrow"><span class="dot"></span> {{ introEyebrow }}</div>
+                            <h1>{{ introTitle }}</h1>
+                            <p>{{ introDescription }}</p>
                         </div>
                         <Link class="page-home-link" href="/">
                             <FontAwesomeIcon :icon="['fas', 'arrow-left']" /> Về trang chủ
@@ -404,18 +554,9 @@ const toggleFaq = (index: number): void => {
                             <div class="kb-about-story-card">
                                 <div class="kb-about-story-head">
                                     <span class="kb-about-kicker">01 · CORPORATE PROFILE · HVAC &amp; MEP SUPPLY</span>
-                                    <h2>Giải pháp vật tư chuẩn kỹ thuật cho công trình hiện đại.</h2>
-                                    <p>
-                                        Trong các dự án xây dựng từ dân dụng đến công nghiệp, chất lượng vật tư bảo ôn
-                                        và thiết bị nhiệt lạnh quyết định trực tiếp đến hiệu suất tiêu thụ năng lượng,
-                                        độ bền hệ thống và sự an toàn trong suốt vòng đời vận hành của tòa nhà.
-                                    </p>
-                                    <p>
-                                        <strong>HVAC Mart</strong> được xây dựng nhằm mang đến cho chủ đầu tư, đơn vị tư vấn
-                                        thiết kế và nhà thầu cơ điện (MEP) một đầu mối cung ứng chuyên nghiệp: nơi mỗi sản phẩm
-                                        đều đi kèm thông số kỹ thuật rõ ràng, hồ sơ chứng chỉ minh bạch và dịch vụ điều phối
-                                        bám sát thực tế công trường.
-                                    </p>
+                                    <h2>{{ storyTitle }}</h2>
+                                    <p>{{ storyParagraph1 }}</p>
+                                    <p>{{ storyParagraph2 }}</p>
                                 </div>
 
                                 <!-- Interactive Philosophy Tabs -->
@@ -471,11 +612,8 @@ const toggleFaq = (index: number): void => {
                             <aside class="kb-about-dossier-card" aria-label="Chỉ số năng lực HVAC Mart">
                                 <div class="kb-about-dossier-top">
                                     <span class="eyebrow"><span class="dot"></span> NĂNG LỰC THỰC THI</span>
-                                    <h3>Con số &amp; Cam kết vận hành</h3>
-                                    <p>
-                                        Hệ thống danh mục được chuẩn hóa giúp rút ngắn thời gian tra cứu thông số,
-                                        trình duyệt vật tư và lập dự toán cho từng gói thầu.
-                                    </p>
+                                    <h3>{{ dossierTitle }}</h3>
+                                    <p>{{ dossierDescription }}</p>
                                 </div>
 
                                 <div class="kb-about-metrics-grid">
@@ -791,12 +929,11 @@ const toggleFaq = (index: number): void => {
 
                         <div class="kb-about-cta-banner kb-about-cta-in-tab">
                             <div class="kb-about-cta-copy">
-                                <div class="eyebrow"><span class="dot"></span> KẾT NỐI CÙNG HVAC MART</div>
-                                <h2>Sẵn sàng đồng hành cùng<br><em>dự án tiếp theo của bạn.</em></h2>
-                                <p>
-                                    Gửi danh mục vật tư (BOQ) hoặc liên hệ trực tiếp để nhận tư vấn kỹ thuật,
-                                    bộ hồ sơ trình duyệt mẫu và báo giá tối ưu theo tiến độ công trình.
-                                </p>
+                                <div class="eyebrow"><span class="dot"></span> KẾT NỐI CÙNG {{ companyName.toUpperCase() }}</div>
+                                <h2>
+                                    {{ ctaTitleLines[0] }}<template v-if="ctaTitleLines[1]"><br><em>{{ ctaTitleLines[1] }}</em></template>
+                                </h2>
+                                <p>{{ ctaDescription }}</p>
                                 <div class="kb-about-cta-buttons">
                                     <Link href="/contacts" class="btn btn-primary">
                                         Gửi yêu cầu báo giá / BOQ <FontAwesomeIcon :icon="['fas', 'arrow-right']" class="icon-ne" />
@@ -810,19 +947,19 @@ const toggleFaq = (index: number): void => {
                             <div class="kb-about-cta-info">
                                 <div class="kb-about-info-row">
                                     <span>ĐỊA CHỈ VĂN PHÒNG</span>
-                                    <strong>Tầng 2 Tòa nhà Ngôi Sao, Số 15 Nguyễn Cảnh Dị, phường Định Công, TP. Hà Nội</strong>
+                                    <strong>{{ siteSettings.address || 'Hà Nội, Việt Nam' }}</strong>
                                 </div>
                                 <div class="kb-about-info-row">
                                     <span>HOTLINE TƯ VẤN DỰ ÁN &amp; BÁO GIÁ</span>
-                                    <strong><a href="tel:0979807234">0979 807 234</a></strong>
+                                    <strong><a :href="hotlineHref">{{ siteSettings.hotline || '0979.807.234' }}</a></strong>
                                 </div>
                                 <div class="kb-about-info-row">
                                     <span>EMAIL TIẾP NHẬN HỒ SƠ &amp; BOQ</span>
-                                    <strong><a href="mailto:kbnguyen0311@gmail.com">kbnguyen0311@gmail.com</a></strong>
+                                    <strong><a :href="emailHref">{{ siteSettings.contact_email || 'kbnguyen0311@gmail.com' }}</a></strong>
                                 </div>
                                 <div class="kb-about-info-row">
                                     <span>THỜI GIAN LÀM VIỆC</span>
-                                    <strong>Thứ 2 – Thứ 7 · 08:00 – 17:00 (Hỗ trợ điều phối giao hàng theo lịch công trường)</strong>
+                                    <strong>{{ siteSettings.working_hours || 'Thứ 2 – Thứ 7 · 08:00–17:30' }}</strong>
                                 </div>
                             </div>
                         </div>

@@ -3985,7 +3985,7 @@ body {
   border-radius: 50%;
   background: var(--green);
   color: #17271e;
-  font-size: 22px;
+  font-size: 18px;
   cursor: pointer;
   box-shadow: 0 10px 28px rgba(0,0,0,.25);
   display: flex;
@@ -13218,3 +13218,5 @@ textarea.is-invalid:focus {
   margin-bottom: 4px;
   line-height: 1.5;
 }
+
+@import './crimson-theme';

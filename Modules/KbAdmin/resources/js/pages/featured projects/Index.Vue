@@ -422,10 +422,10 @@
         display: inline-flex;
         align-items: center;
         padding: 3px 8px;
-        border: 1px solid #dfd5c0;
+        border: 1px solid #e4e4e7;
         border-radius: 3px;
-        background: #f8f4ec;
-        color: #554b37;
+        background: #fafafa;
+        color: #09090b;
         font-size: 11px;
         font-weight: 700;
         line-height: 1.3;

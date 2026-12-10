@@ -52,7 +52,7 @@
                 <p>Chỉ tính người dùng thực tế trên trang User (tự động lọc bỏ AhrefsBot, Googlebot và các công cụ quét tự động).</p>
 
                 <div class="statusline">
-                    <span class="dot" style="background: #18352e"></span>
+                    <span class="dot" style="background: #18181b"></span>
                     <div>
                         <b>Đang lưu trữ</b>
                         <small>Tối đa {{ props.visitSummary.maxLimit }} lượt gần nhất (tự động xóa lượt cũ)</small>
@@ -61,7 +61,7 @@
                 </div>
 
                 <div class="statusline">
-                    <span class="dot" style="background: #b59a65"></span>
+                    <span class="dot" style="background: #6366f1"></span>
                     <div>
                         <b>Trong hôm nay</b>
                         <small>Số lượt trong danh sách diễn ra hôm nay</small>
@@ -70,7 +70,7 @@
                 </div>
 
                 <div class="statusline">
-                    <span class="dot" style="background: #66805a"></span>
+                    <span class="dot" style="background: #10b981"></span>
                     <div>
                         <b>Khách đã đăng nhập</b>
                         <small>Lượt truy cập có tài khoản thành viên</small>
@@ -339,19 +339,19 @@
         {
             label: 'Máy tính (PC / Laptop)',
             description: 'Windows, macOS, Linux...',
-            color: '#18352e',
+            color: '#18181b',
             count: props.visitSummary.desktop,
         },
         {
             label: 'Điện thoại di động',
             description: 'iPhone, Android (Samsung, Xiaomi, OPPO...)',
-            color: '#b59a65',
+            color: '#6366f1',
             count: props.visitSummary.mobile,
         },
         {
             label: 'Máy tính bảng (Tablet)',
             description: 'iPad, Android Tablet...',
-            color: '#66805a',
+            color: '#10b981',
             count: props.visitSummary.tablet,
         },
     ]);

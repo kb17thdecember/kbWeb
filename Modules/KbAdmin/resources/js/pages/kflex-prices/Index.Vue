@@ -1626,7 +1626,7 @@ const submitBuilderPricing = () => {
 }
 
 .kflex-filter-select {
-    border: 1px solid #d8cfbd;
+    border: 1px solid #e4e4e7;
     border-radius: 6px;
     background: var(--surface);
     color: var(--ink);
@@ -1780,19 +1780,19 @@ const submitBuilderPricing = () => {
 }
 
 .kflex-type-badge.sheet {
-    background: #efe6d5;
-    color: #5b4b2a;
-    border: 1px solid #d8c8a8;
+    background: #f4f4f5;
+    color: #09090b;
+    border: 1px solid #e4e4e7;
 }
 
 .kflex-type-badge.tube {
-    background: #e1ede8;
-    color: #18352e;
-    border: 1px solid #b8d0c6;
+    background: #f4f4f5;
+    color: #09090b;
+    border: 1px solid #d4d4d8;
 }
 
 .kflex-price-text {
-    color: #8e7443;
+    color: #09090b;
     font-size: 14px;
     white-space: nowrap;
 }
@@ -1840,13 +1840,13 @@ const submitBuilderPricing = () => {
 }
 
 .kflex-preset-active {
-    background: #18352e !important;
-    border-color: #18352e !important;
+    background: #09090b !important;
+    border-color: #09090b !important;
     color: #ffffff !important;
 }
 
 .kflex-existing-tag {
-    color: #2c6e49;
+    color: #09090b;
     font-weight: 700;
     font-style: normal;
 }
@@ -1865,8 +1865,8 @@ const submitBuilderPricing = () => {
     flex-wrap: wrap;
     padding: 12px 14px;
     border-radius: 10px;
-    border: 1px dashed #c8ba9e;
-    background: #f8f4eb;
+    border: 1px dashed #18181b;
+    background: #fafafa;
     margin-bottom: 12px;
 }
 

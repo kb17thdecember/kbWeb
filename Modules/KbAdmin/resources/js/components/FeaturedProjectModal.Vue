@@ -782,7 +782,7 @@
         align-items: center;
         padding: 2px 8px;
         border-radius: 999px;
-        background: #b59a65;
+        background: #18181b;
         color: #fff;
         font-size: 10px;
         font-weight: 800;
@@ -796,27 +796,44 @@
 
     .product-filter-toggle,
     .product-clear-btn {
-        border: 1px solid #d8cfbd;
-        border-radius: 3px;
-        background: #fffdf8;
-        color: #5f5641;
-        padding: 4px 9px;
+        border: 1px solid #e4e4e7;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #27272a;
+        padding: 5px 10px;
         font-size: 11px;
         font-weight: 700;
         cursor: pointer;
-        transition: all .18s;
+        transition: background .22s cubic-bezier(.22, 1, .36, 1), color .22s ease, border-color .22s ease, transform .15s ease;
+    }
+
+    .product-filter-toggle:hover {
+        border-color: #18181b;
+        background: #18181b;
+        color: #ffffff;
     }
 
     .product-filter-toggle.active {
-        border-color: #b59a65;
-        background: #f5efe1;
-        color: #6f582c;
+        border-color: #18181b;
+        background: #18181b;
+        color: #ffffff;
+    }
+
+    .product-filter-toggle.active:hover {
+        border-color: #18181b;
+        background: #f4f4f5;
+        color: #18181b;
+    }
+
+    .product-clear-btn {
+        border-color: #fecaca;
+        color: #dc2626;
     }
 
     .product-clear-btn:hover {
-        border-color: #efc3c3;
-        background: #fff5f5;
-        color: #b94242;
+        border-color: #dc2626;
+        background: #dc2626;
+        color: #ffffff;
     }
 
     .selected-products-chips {
@@ -831,10 +848,10 @@
         align-items: center;
         gap: 6px;
         padding: 4px 9px;
-        border: 1px solid #cdb78a;
+        border: 1px solid #52525b;
         border-radius: 3px;
-        background: #f6f0e2;
-        color: #4a3f28;
+        background: #f4f4f5;
+        color: #09090b;
         font-size: 11.5px;
         font-weight: 700;
     }
@@ -842,7 +859,7 @@
     .selected-product-chip button {
         border: 0;
         background: transparent;
-        color: #8e7443;
+        color: #18181b;
         padding: 0;
         font-size: 14px;
         font-weight: 800;
@@ -862,9 +879,9 @@
         overflow-y: auto;
         margin-top: 8px;
         padding: 8px;
-        border: 1px solid #e2dbcc;
+        border: 1px solid #e4e4e7;
         border-radius: 4px;
-        background: #faf7f0;
+        background: #fafafa;
     }
 
     .multi-choice-grid {
@@ -874,9 +891,9 @@
         max-height: 168px;
         overflow-y: auto;
         padding: 8px;
-        border: 1px solid #e2dbcc;
+        border: 1px solid #e4e4e7;
         border-radius: 4px;
-        background: #faf7f0;
+        background: #fafafa;
     }
 
     .multi-choice-chip {
@@ -884,29 +901,29 @@
         align-items: center;
         gap: 9px;
         padding: 8px 10px;
-        border: 1px solid #e5decb;
+        border: 1px solid #e4e4e7;
         border-radius: 3px;
-        background: #fffdf9;
-        color: #353026;
+        background: #ffffff;
+        color: #09090b;
         text-align: left;
         cursor: pointer;
         transition: border-color .18s, background .18s, box-shadow .18s;
     }
 
     .multi-choice-chip:hover {
-        border-color: #b59a65;
-        background: #fcf8ef;
+        border-color: #18181b;
+        background: #fafafa;
     }
 
     .multi-choice-chip.selected {
-        border-color: #b59a65;
-        background: #f4ecda;
-        box-shadow: inset 0 0 0 1px #b59a65;
+        border-color: #18181b;
+        background: #f4f4f5;
+        box-shadow: inset 0 0 0 1px #18181b;
     }
 
     .multi-choice-chip.selected .product-picker-check {
-        border-color: #9e824c;
-        background: #9e824c;
+        border-color: #27272a;
+        background: #18181b;
         color: #fff;
     }
 
@@ -919,7 +936,7 @@
     .multi-choice-copy b {
         font-size: 12px;
         font-weight: 700;
-        color: #2f2b21;
+        color: #09090b;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -927,7 +944,7 @@
 
     .multi-choice-copy small {
         font-size: 10.5px;
-        color: #7c7463;
+        color: #71717a;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -949,33 +966,33 @@
         align-items: center;
         gap: 9px;
         padding: 8px 10px;
-        border: 1px solid #e5decb;
+        border: 1px solid #e4e4e7;
         border-radius: 3px;
-        background: #fffdf9;
-        color: #353026;
+        background: #ffffff;
+        color: #09090b;
         text-align: left;
         cursor: pointer;
         transition: border-color .18s, background .18s, box-shadow .18s;
     }
 
     .product-picker-item:hover {
-        border-color: #b59a65;
-        background: #fcf8ef;
+        border-color: #18181b;
+        background: #fafafa;
     }
 
     .product-picker-item.selected {
-        border-color: #b59a65;
-        background: #f4ecda;
-        box-shadow: inset 0 0 0 1px #b59a65;
+        border-color: #18181b;
+        background: #f4f4f5;
+        box-shadow: inset 0 0 0 1px #18181b;
     }
 
     .product-picker-check {
         width: 20px;
         height: 20px;
-        border: 1px solid #cbb996;
+        border: 1px solid #d4d4d8;
         border-radius: 3px;
         background: #fff;
-        color: #8e7443;
+        color: #18181b;
         font-size: 11px;
         font-weight: 900;
         display: grid;
@@ -984,8 +1001,8 @@
     }
 
     .product-picker-item.selected .product-picker-check {
-        border-color: #9e824c;
-        background: #9e824c;
+        border-color: #27272a;
+        background: #18181b;
         color: #fff;
     }
 
@@ -998,7 +1015,7 @@
     .product-picker-copy b {
         font-size: 12px;
         font-weight: 700;
-        color: #2f2b21;
+        color: #09090b;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -1006,7 +1023,7 @@
 
     .product-picker-copy small {
         font-size: 10.5px;
-        color: #7c7463;
+        color: #71717a;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -1026,16 +1043,16 @@
         gap: 12px;
         min-height: 62px;
         padding: 12px 14px;
-        border: 1px dashed #cbd5e1;
+        border: 1px dashed #18181b;
         border-radius: 9px;
-        background: #f8fafc;
+        background: #fafafa;
         cursor: pointer;
     }
 
     .image-upload small {
         display: block;
         margin-top: 4px;
-        color: #8994a8;
+        color: #71717a;
     }
 
     .image-upload input[type='file'] {
@@ -1058,7 +1075,7 @@
         width: min(220px, 100%);
         max-height: 160px;
         object-fit: contain;
-        border: 1px solid #e5eaf2;
+        border: 1px solid #e4e4e7;
         border-radius: 9px;
     }
 

@@ -308,6 +308,15 @@ const addToCart = (product: Product): void => {
     notify(`Đã thêm ${product.name} vào giỏ hàng.`);
 };
 
+const onProductCardClick = (product: Product, event: MouseEvent): void => {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a, button, input, select, textarea')) {
+        return;
+    }
+
+    router.visit(buildProductDetailUrl(product));
+};
+
 const isWishlisted = (productId: number): boolean => wishlistIds.value.includes(productId);
 
 const toggleWishlist = (product: Product): void => {
@@ -616,6 +625,7 @@ onUnmounted(() => {
                                 v-for="product in paginatedProducts"
                                 :key="product.id"
                                 class="product-card"
+                                @click="onProductCardClick(product, $event)"
                             >
                                 <div class="product-photo">
                                     <span class="pill">{{ product.category?.name ?? 'Sản phẩm kỹ thuật' }}</span>
@@ -625,7 +635,7 @@ onUnmounted(() => {
                                             :class="{ active: isWishlisted(product.id) }"
                                             type="button"
                                             :aria-label="`Lưu yêu thích ${product.name}`"
-                                            @click="toggleWishlist(product)"
+                                            @click.stop="toggleWishlist(product)"
                                         >
                                             <span>{{ isWishlisted(product.id) ? '♥' : '♡' }}</span>
                                         </button>
@@ -635,7 +645,7 @@ onUnmounted(() => {
                                             type="button"
                                             :aria-label="`So sánh ${product.name}`"
                                             title="So sánh sản phẩm"
-                                            @click="toggleCompare(product)"
+                                            @click.stop="toggleCompare(product)"
                                         >
                                             <span>⇄</span>
                                         </button>
@@ -643,7 +653,7 @@ onUnmounted(() => {
                                             class="quick-btn"
                                             type="button"
                                             :aria-label="`Xem nhanh ${product.name}`"
-                                            @click="openProduct(product)"
+                                            @click.stop="openProduct(product)"
                                         >
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                                                 <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
@@ -659,9 +669,9 @@ onUnmounted(() => {
                                         loading="lazy"
                                     >
                                     <svg v-else class="product-placeholder" viewBox="0 0 110 110" fill="none" aria-hidden="true">
-                                        <rect x="29" y="17" width="52" height="76" rx="12" fill="#d1d9c5" stroke="#879b7e" stroke-width="2" />
-                                        <path d="M29 43h52v20H29z" fill="#345342" />
-                                        <path d="M43 77h24" stroke="#879b7e" stroke-width="3" stroke-linecap="round" />
+                                        <rect x="29" y="17" width="52" height="76" rx="12" fill="#f5e0c4" stroke="#a6484f" stroke-width="2" />
+                                        <path d="M29 43h52v20H29z" fill="#790b13" />
+                                        <path d="M43 77h24" stroke="#a6484f" stroke-width="3" stroke-linecap="round" />
                                     </svg>
                                 </div>
                                 <div class="product-body">
@@ -689,7 +699,7 @@ onUnmounted(() => {
                                                 class="add-btn"
                                                 type="button"
                                                 :aria-label="`Thêm ${product.name} vào giỏ`"
-                                                @click="addToCart(product)"
+                                                @click.stop="addToCart(product)"
                                             >
                                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                     <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L22 8H6" />
@@ -1038,7 +1048,7 @@ onUnmounted(() => {
                     role="presentation"
                     @click.self="selectedProduct = null"
                 >
-                    <section class="modal" role="dialog" aria-modal="true" :aria-label="`Thông tin ${selectedProduct.name}`">
+                    <section class="modal kb-quick-view-modal" role="dialog" aria-modal="true" :aria-label="`Thông tin ${selectedProduct.name}`">
                         <button class="close-btn modal-close" type="button" aria-label="Đóng" @click="selectedProduct = null"><FontAwesomeIcon :icon="['fas', 'xmark']" /></button>
                         <div class="quick-modal">
                             <div class="modal-art">

@@ -36,15 +36,23 @@ export function useAdminSearchParam(): Ref<string> {
     return search;
 }
 
-export function useClientPagination<T>(items: ComputedRef<T[]>) {
+export function useClientPagination<T>(
+    items: ComputedRef<T[]>,
+    pageSize: number | Ref<number> | ComputedRef<number> = ADMIN_PAGE_SIZE,
+) {
     const currentPage = ref(1);
+    const resolvedPageSize = computed(() => {
+        const size = typeof pageSize === 'number' ? pageSize : pageSize.value;
+
+        return Math.max(1, size);
+    });
     const pageCount = computed(() =>
-        Math.max(1, Math.ceil(items.value.length / ADMIN_PAGE_SIZE)),
+        Math.max(1, Math.ceil(items.value.length / resolvedPageSize.value)),
     );
     const paginatedItems = computed(() => {
-        const start = (currentPage.value - 1) * ADMIN_PAGE_SIZE;
+        const start = (currentPage.value - 1) * resolvedPageSize.value;
 
-        return items.value.slice(start, start + ADMIN_PAGE_SIZE);
+        return items.value.slice(start, start + resolvedPageSize.value);
     });
 
     watch(pageCount, (count) => {

@@ -63,22 +63,22 @@ const props = defineProps<{
 }>();
 
 const menuItems = [
-    { label: 'Dashboard', icon: 'fa-solid fa-house', href: '/admin/dashboard' },
-    { label: 'Lượt Truy Cập', icon: 'fa-solid fa-eye', href: '/admin/visits' },
-    { label: 'Sản Phẩm', icon: 'fa-solid fa-box', href: '/admin/products' },
-    { label: 'Bảng Giá K-Flex', icon: 'fa-solid fa-tags', href: '/admin/kflex-prices' },
-    { label: 'Danh Mục', icon: 'fa-solid fa-layer-group', href: '/admin/categories' },
-    { label: 'Dự Án Tiêu Biểu', icon: 'fa-solid fa-building', href: '/admin/case-studies' },
-    { label: 'Bài Viết', icon: 'fa-solid fa-newspaper', href: '/admin/articles' },
-    { label: 'Catalogue', icon: 'fa-solid fa-file-pdf', href: '/admin/catalogues' },
-    { label: 'Khách Hàng', icon: 'fa-solid fa-users', href: '/admin/customers' },
-    { label: 'Yêu Cầu Tư Vấn', icon: 'fa-solid fa-headset', href: '/admin/consultations' },
-    { label: 'Chat Cùng Khách', icon: ['fas', 'comments'], href: '/admin/chats' },
-    { label: 'Báo Cáo Dự Án', icon: 'fa-solid fa-chart-line', href: '/admin/project-reports' },
-    { label: 'Tạo Báo Giá PDF', icon: 'fa-solid fa-file-invoice-dollar', href: '/admin/quotations' },
-    { label: 'Tối Ưu SEO (Google)', icon: 'fa-solid fa-magnifying-glass-chart', href: '/admin/seo' },
-    { label: 'Cài Đặt Hệ Thống', icon: 'fa-solid fa-gear', href: '/admin/settings' },
-];
+    { label: 'Dashboard', icon: 'dashboard', href: '/admin/dashboard' },
+    { label: 'Lượt Truy Cập', icon: 'visits', href: '/admin/visits' },
+    { label: 'Sản Phẩm', icon: 'products', href: '/admin/products' },
+    { label: 'Bảng Giá K-Flex', icon: 'prices', href: '/admin/kflex-prices' },
+    { label: 'Danh Mục', icon: 'categories', href: '/admin/categories' },
+    { label: 'Dự Án Tiêu Biểu', icon: 'projects', href: '/admin/case-studies' },
+    { label: 'Bài Viết', icon: 'articles', href: '/admin/articles' },
+    { label: 'Catalogue', icon: 'catalogues', href: '/admin/catalogues' },
+    { label: 'Khách Hàng', icon: 'customers', href: '/admin/customers' },
+    { label: 'Yêu Cầu Tư Vấn', icon: 'consultations', href: '/admin/consultations' },
+    { label: 'Chat Cùng Khách', icon: 'chats', href: '/admin/chats' },
+    { label: 'Báo Cáo Dự Án', icon: 'reports', href: '/admin/project-reports' },
+    { label: 'Tạo Báo Giá PDF', icon: 'quotations', href: '/admin/quotations' },
+    { label: 'Tối Ưu SEO (Google)', icon: 'seo', href: '/admin/seo' },
+    { label: 'Cài Đặt Hệ Thống', icon: 'settings', href: '/admin/settings' },
+] as const;
 
 const visibleStats = computed(() => props.stats);
 const brandName = computed(() => page.props.siteSettings?.company_name || 'HVAC Mart');
@@ -536,7 +536,84 @@ function logout(): void {
                 :class="{ active: currentUrl === item.href }"
                 :title="item.label"
             >
-                <span class="nav-icon"><FontAwesomeIcon :icon="item.icon" /></span>
+                <span class="nav-icon" aria-hidden="true">
+                  <svg v-if="item.icon === 'dashboard'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                    <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                    <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'visits'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+                    <circle cx="12" cy="12" r="2.75" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'products'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
+                    <path d="M12 12 4 7.5M12 12l8-4.5M12 12v9" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'prices'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12.5 3.5H6a2 2 0 0 0-2 2V12l8.5 8.5a2 2 0 0 0 2.83 0l5.17-5.17a2 2 0 0 0 0-2.83L12.5 3.5Z" />
+                    <circle cx="8.5" cy="8.5" r="1.25" fill="currentColor" stroke="none" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'categories'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
+                    <path d="m3 12 9 4.5 9-4.5" />
+                    <path d="m3 16.5 9 4.5 9-4.5" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'projects'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 21h16" />
+                    <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
+                    <path d="M10 7.5h4M10 11.5h4M10 15.5h4" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'articles'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z" />
+                    <path d="M18 9h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2h-1" />
+                    <path d="M9 8.5h5M9 12.5h5M9 16.5h3" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'catalogues'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21V5.5Z" />
+                    <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1V5.5Z" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'customers'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9.5" cy="8" r="3.25" />
+                    <path d="M3.5 19.5a6 6 0 0 1 12 0" />
+                    <path d="M16.5 5.75a3 3 0 0 1 0 5.5" />
+                    <path d="M18.5 14.5a4.5 4.5 0 0 1 2.5 5" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'consultations'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 13a8 8 0 0 1 16 0" />
+                    <rect x="3" y="13" width="3.5" height="6" rx="1.5" />
+                    <rect x="17.5" y="13" width="3.5" height="6" rx="1.5" />
+                    <path d="M17.5 19a3 3 0 0 1-3 2.5H12" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'chats'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 18.5 3.5 20.5V6a2.5 2.5 0 0 1 2.5-2.5h12A2.5 2.5 0 0 1 20.5 6v9a2.5 2.5 0 0 1-2.5 2.5H7Z" />
+                    <path d="M8.5 9.5h7M8.5 13h4.5" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'reports'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5h16" />
+                    <path d="m5.5 15 4.5-4.5 3.5 3 5-6" />
+                    <path d="M15.5 7.5h3v3" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'quotations'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+                    <path d="M14 3v5h5" />
+                    <path d="M9 13h6M9 16.5h4" />
+                  </svg>
+                  <svg v-else-if="item.icon === 'seo'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.8-3.8" />
+                    <path d="M8.5 12.5 10.5 10l1.5 1.5 2-2.5" />
+                  </svg>
+                  <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="7" x2="20" y2="7" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="17" x2="20" y2="17" />
+                    <circle cx="9" cy="7" r="2" fill="currentColor" stroke="none" />
+                    <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none" />
+                    <circle cx="10" cy="17" r="2" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
                 <span>{{ item.label }}</span>
                 <span
                     v-if="item.href === '/admin/consultations'"
@@ -770,19 +847,25 @@ function logout(): void {
     display: grid;
     width: 28px;
     height: 28px;
-    padding: 6px;
-    color: #2f2b21;
-    background: #d8c398;
-    border: 0;
-    border-radius: 6px;
+    padding: 5px;
+    color: #ffffff;
+    background: #18181b;
+    border: 1px solid #18181b;
+    border-radius: 7px;
     place-items: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background 0.15s ease;
+    transition: background 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease, border-color 0.22s ease, transform 0.15s ease;
 }
 
 .global-search-submit:hover {
-    background: #c7ab73;
+    background: #f4f4f5;
+    color: #18181b;
+    border-color: #18181b;
+}
+
+.global-search-submit:active {
+    transform: scale(0.97);
 }
 
 .global-search-submit svg {
@@ -798,15 +881,15 @@ function logout(): void {
     width: min(410px, calc(100vw - 30px));
     max-height: min(410px, 65vh);
     overflow-y: auto;
-    background: var(--surface, #fffdf8);
-    border: 1px solid var(--line, #e6dfd1);
-    box-shadow: 0 18px 40px rgba(28, 25, 19, 0.14);
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--line, #e4e4e7);
+    box-shadow: 0 18px 40px rgba(9, 9, 11, 0.14);
 }
 
 .navbar-search-message {
     margin: 0;
     padding: 14px 12px;
-    color: var(--muted, #776f5f);
+    color: var(--muted, #71717a);
     font-size: 12px;
 }
 
@@ -815,14 +898,14 @@ function logout(): void {
     align-items: center;
     gap: 12px;
     padding: 10px;
-    border-bottom: 1px solid var(--line, #eee8dc);
+    border-bottom: 1px solid var(--line, #f4f4f5);
     text-decoration: none;
     color: inherit;
     transition: background 0.15s ease;
 }
 
 .navbar-search-result:hover {
-    background: #f6f1e7;
+    background: #fafafa;
 }
 
 .navbar-search-result-image {
@@ -831,8 +914,8 @@ function logout(): void {
     width: 48px;
     height: 48px;
     overflow: hidden;
-    color: #9e824c;
-    background: #f1e8d6;
+    color: #09090b;
+    background: #f4f4f5;
     font-size: 10px;
     font-weight: 800;
     text-align: center;
@@ -855,13 +938,13 @@ function logout(): void {
 .navbar-search-result-copy strong {
     overflow: hidden;
     font-size: 12.5px;
-    color: #2f2b21;
+    color: #09090b;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .navbar-search-result-copy small {
-    color: #776f5f;
+    color: #71717a;
     font-size: 11px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -871,7 +954,7 @@ function logout(): void {
 .navbar-search-all {
     width: 100%;
     padding: 12px 10px;
-    color: #987a42;
+    color: #09090b;
     background: transparent;
     border: 0;
     font-size: 11.5px;
@@ -881,6 +964,6 @@ function logout(): void {
 }
 
 .navbar-search-all:hover {
-    background: #f6f1e7;
+    background: #fafafa;
 }
 </style>

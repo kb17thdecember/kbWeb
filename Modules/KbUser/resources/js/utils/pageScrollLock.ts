@@ -1,6 +1,8 @@
 let activeLocks = 0;
 let savedState: { scrollY: number; htmlOverflowY: string; bodyStyle: string } | null = null;
 
+export const isPageScrollLocked = (): boolean => activeLocks > 0;
+
 /*
  * Freezes the page with a fixed body while keeping the root scrollbar visible,
  * so the layout width does not change when a modal or drawer opens.
